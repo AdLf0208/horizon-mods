@@ -1,0 +1,42 @@
+id = "just_spikes"
+kind = "native-mod"
+name = "Just Spikes"
+summary = "Spikes for mob farms that work like swords. Mobs they kill drop experience and player-only loot."
+description = """
+Spikes hurt everything alive that stands on them, like the sword of their material would.
+
+**Seven kinds:** wooden, stone, copper, iron, golden, diamond and netherite. Each has the attack damage and durability of that sword. Craft them from three of the material and three smooth stone slabs; netherite ones are upgraded from diamond at a smithing table.
+
+**Loot:** the game treats their kills as a player's. Mobs drop experience and the items they only drop to players.
+
+**Enchantments:** enchant spikes like a sword, before you place them. Sharpness, Smite, Bane of Arthropods, Fire Aspect, Looting, Unbreaking and Mending work. Those that would do nothing, such as Knockback, can't be put on them.
+
+**Durability:** every hit wears spikes down. Instead of breaking, they go blunt: the block stays, but no longer hurts. To get them working again:
+- right-click them with sharp spikes, which swaps the two, or
+- dig them up and repair them on an anvil.
+
+Spikes with Mending repair themselves from the experience of the mobs they kill.
+
+**Good to know**
+- Spikes hurt players and animals too. Sneak to cross them unharmed.
+- A redstone signal retracts them, and they don't hurt until it ends.
+- A hopper below collects the drops.
+- A comparator reads their durability: 15 is new, 0 is blunt.
+- [Jade for Horizon](https://playhorizon.dev/mods/jade_horizon) shows their durability when you look at them."""
+authors = ["D4ntyk"]
+owners = ["D4ntyk"]
+owner_ids = [75604885]
+license = "MIT"
+source = "https://github.com/D4ntyk/just-spikes-horizon"
+icon = "icons/just_spikes.png"
+screenshots = ["screenshots/just_spikes/kinds.jpg", "screenshots/just_spikes/crafting.png"]
+categories = ["game-mechanics", "mobs"]
+tags = ["spikes", "mob-farm", "farming", "automation", "redstone", "enchantments", "mending", "vanilla-plus"]
+
+[[versions]]
+version = "0.2.0"
+published = "2027-01-01"
+game = "26.4.1"
+file = "just_spikes.hmod"
+sha256 = "fae63498ac0cf9ef9f6f60c0d419003dd43b5520833038eb37ee7318a631ee18"
+changelog = "First published version. For Nightly 2026-12-29 (fbf1ec3), Minecraft 26.4.1."
