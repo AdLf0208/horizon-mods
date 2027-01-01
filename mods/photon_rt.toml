@@ -1,0 +1,45 @@
+id = "photon_rt"
+kind = "shader"
+name = "Photon RT"
+summary = "Unofficial port of Photon by SixthSurge to Horizon's native shader format, with ray-traced shadows, mirrors and bounce light."
+description = """
+An unofficial port of the shader pack [Photon](https://github.com/sixthsurge/photon) by **SixthSurge** (Benjamin Stott) to Horizon's native shader format, with hardware ray tracing added.
+
+### Please read this first
+- **SixthSurge did not make this port, does not support it and has nothing to do with it. Please do not contact SixthSurge about problems with it.** Report them [here](https://github.com/AEBT8527/photon-rt/issues) instead.
+- The port is complete. It was made to test Horizon.
+- **No regular updates are planned.** It may be continued some day, or it may not.
+
+### What it does
+- Photon's sky, clouds, air, light, water and grading, translated to WGSL (shader API 0.2).
+- Added: ray-traced shadows of sun, moon and lamps, bounce light, mirrors in water, glass and polished blocks, and light that takes the colour of stained glass, ice, slime and honey.
+- A storm of its own in the End. Liquids of mods keep their own colour.
+- Profiles: Fast (no rays), Balanced, Ray Tracing (default), Ultra.
+
+Ray tracing is switched on only when the game **starts** with the pack: choose it, then restart the game. Without a card with hardware ray tracing the pack still runs, plainer.
+
+### Known limits
+- Tried on one computer only: RTX 5060, Vulkan, Horizon nightly of 28 December 2026. AMD and Intel cards were never tried.
+- Rays reach about 8 chunks.
+- Not ported: aurora, rainbow, puddles, parallax, material shine by texture, sandstorm noise.
+
+### Licence
+Photon is Copyright (c) 2021-2025 Benjamin Stott ("SixthSurge"). This modified version is under the same **Photon Shaders License Agreement**, which is inside the package. It is free of charge and not for platforms that pay creators.
+"""
+authors = ["AEBT8527", "SixthSurge"]
+owners = ["AEBT8527"]
+owner_ids = [192485119]
+license = "LicenseRef-Photon-Shaders"
+source = "https://github.com/AEBT8527/photon-rt"
+icon = "icons/photon_rt.png"
+categories = ["atmosphere", "shadows", "path-tracing"]
+tags = ["photon", "port", "ray-tracing", "unofficial", "clouds", "water"]
+screenshots = ["screenshots/photon_rt/1.jpg", "screenshots/photon_rt/2.jpg", "screenshots/photon_rt/3.jpg", "screenshots/photon_rt/4.jpg", "screenshots/photon_rt/5.jpg", "screenshots/photon_rt/6.jpg"]
+
+[[versions]]
+version = "0.6.4"
+published = "2027-01-01"
+game = "26.4.1"
+file = "photon-rt-0.6.4.hshader"
+sha256 = "f227e59f48979c34df8de3b03cbc3204c7f6dd82a89ab251edb1a0eac2f3010f"
+changelog = "First public version."
