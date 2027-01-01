@@ -40,6 +40,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.77"
+published = "2027-01-01"
+game = "26.4.1"
+file = "actuallyadditions.hmod"
+sha256 = "a2ef019fb91dba3542bd96b2d908bfa32512e3a2fe9bb3ac66fa0685612e55c2"
+changelog = """**0.2.77 — the Heat Collector, re-cut at 0632bb9 (26.4.1).** The next machine of the jar's generation list ships: a 30,000 FE buffer (nothing in, 80 FE a call out), no slots, and the jar's 38-box `VoxelShapes.HEAT_COLLECTOR_SHAPE` (the host's `VoxelShape` OR-join reports the canonical union as 34 boxes, 1,400 voxels, box sum 108.500; the declaration holds a 16-box subset). While at least four of its five counted neighbour cells (DOWN, NORTH, EAST, SOUTH, WEST; the cell above is not counted) hold `#minecraft:lava` fluid or `minecraft:magma_block` and the buffer has 40 FE of room, it makes 40 FE a tick up to the 30,000 FE cap, advances its disappear timer (at 1,000 productive ticks it resets and rolls 1-in-200 to clear one counted cell to air) and shares a sixth of its buffer to each of its six neighbours every tick (capped by the 80 FE extract a call): in game a four-lava rig with air above made exactly 40 FE/tick over its t= window (1,200 -> 3,120 FE in 48 ticks) and filled to 30,000 FE with timer 750/1,000, a three-lava control read counted 3/5 with 0 FE and timer 0, and a rig with a Crusher above held the collector at 200/30,000 FE while the Crusher gained exactly 40 FE/tick (3,520 -> 5,800 FE in 57 ticks). Its own craft (`IRI/AEA/ICI`: four iron bars, one repeater, two Advanced Coils, one Enori Crystal, one Iron Casing) crafts in a vanilla table. Re-cut to the 0632bb9 pin (launcher 0.2.182, game 26.4.1). Hosted green run 53190516724 (GitHub ubuntu-24.04, focused SELFTEST=heat-collector): 301 tests, fmt/clippy EXIT:0, package built twice byte-identical 840,182 B sha256 `a2ef019fb91dba3542bd96b2d908bfa32512e3a2fe9bb3ac66fa0685612e55c2`, CHECK/FITS EXIT:0 (0632bb9 made for, game 26.4.1), default e2e 76 phases PASS EXIT:0, inverted SELFTEST=heat-collector EXIT:1, SHOT_GATE=PASS with 28 frames read-open against the parsed assertions, sha256 hashes and verdict recorded in `shots-53190516724/VISUAL-VERDICT.txt`, PNGs deleted; official texture_review: No matching Minecraft textures found."""
+
+[[versions]]
 version = "0.2.76"
 published = "2026-12-27"
 game = "26.4.1"
