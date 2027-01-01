@@ -9,7 +9,7 @@ Vanilla F3+C copies your location as a long `/execute in ... run tp @s ...` comm
 
 It follows the game's own bindings — Copy Location and Copy Data in Options → Controls → Debug, chorded with the Debug Modifier Key (default F3+C and F3+I) — and copies nothing under Reduced Debug Info. Each copy shows a `Copied: …` action-bar line. Pick the format in Options → Mods, or by hand-editing `config/betterf3c.json` (`copyMode`); a readable file decides over the setting.
 
-Exact build only: each release pins one Nightly build with its native mixins (26.3.0 → Horizon Nightly 2026-12-30, `66610a2`; 26.3.1 → Nightly 2026-12-31, `b7fad5b`) on Minecraft 26.4.1; native source is built locally by the launcher against that SDK. Client-only; servers don't need it, and nothing is sent to them. Some servers may still disallow debug-screen tooling or flag it — check the server's rules first.
+Exact build only: each release pins one Nightly build with its native mixins (26.3.0 → Horizon Nightly 2026-12-30, `66610a2`; 26.3.1 → Nightly 2026-12-31, `b7fad5b`; 26.3.2 → Nightly 2027-01-01, `0632bb9`) on Minecraft 26.4.1; native source is built locally by the launcher against that SDK. Client-only; servers don't need it, and nothing is sent to them. Some servers may still disallow debug-screen tooling or flag it — check the server's rules first.
 
 Differences from the Java mod are listed in the repository README.
 """
@@ -21,6 +21,14 @@ source = "https://github.com/Zhen-ran/horizon-betterf3c"
 icon = "icons/betterf3c.png"
 categories = ["utility"]
 tags = ["f3", "debug", "hud", "port"]
+
+[[versions]]
+version = "26.3.2"
+published = "2027-01-01"
+game = "26.4.1"
+file = "betterf3c.hmod"
+sha256 = "7e08c446fbfdcb6228860887e41d3c8add1f4c9949c0a44eded34ec07dec1148"
+changelog = "Rebuilt for Horizon Nightly 2027-01-01 (0632bb9). The SDK surface is identical to the Dec-31 build, so no behaviour or code changes from 26.3.1; the package carries a fresh uses.json listing made for 0632bb9 so the launcher includes it on that build."
 
 [[versions]]
 version = "26.3.1"
