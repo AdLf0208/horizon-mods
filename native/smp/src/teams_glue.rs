@@ -1,6 +1,6 @@
 //! Teams in the game (rules in smp_teams.rs): the commands, the clickable invitation, a team home's teleport
-//! through the places, the claims' team trust, the friendly-fire check of the attack hook, the team prefix before
-//! members' names in chat and the Tab list, and team chat. A chat
+//! through the places, the claims' team trust, the friendly-fire check of the attack hook, team names in chat
+//! and the Tab list, and team chat. A chat
 //! line is queued by the command or the chat hook and delivered at the end of the tick, where the server's word list
 //! (`[chat_filter]`) is in reach: inside a player's hook it is not.
 
@@ -31,6 +31,7 @@ const MAX: usize = 64;
 struct Tags {
     /// Whether prefixes were on when `teams` was worked out.
     on: bool,
+    hover_only: bool,
     /// The team name each member shows, members who are off included.
     teams: HashMap<u128, String>,
     /// The players on, by name in lowercase: the chat hook is told only a name.
@@ -59,52 +60,135 @@ pub(super) fn closed() {
     *TAGS.write().unwrap_or_else(|e| e.into_inner()) = None;
 }
 
-/// `shown` after the team prefix of the player with this UUID, or None when they show none.
-pub(crate) fn tagged(uuid: u128, shown: &Text) -> Option<Text> {
-    let tags = TAGS.read().unwrap_or_else(|e| e.into_inner());
-    let team = tags.as_ref()?.teams.get(&uuid)?;
+fn prefixed(team: &str, shown: &Text) -> Text {
     // Side by side, so the name keeps its own colour, hover and click.
-    Some(
-        Text::literal("")
-            .append(Text::literal(format!("[{team}] ")).with_color(text::AQUA))
-            .append(shown.clone()),
-    )
+    Text::literal("")
+        .append(Text::literal(format!("[{team}] ")).with_color(text::AQUA))
+        .append(shown.clone())
 }
 
-/// [`tagged`] for the player on with this name.
+/// The Tab list only participates in visible prefixes.
+pub(crate) fn tagged(uuid: u128, shown: &Text) -> Option<Text> {
+    let tags = TAGS.read().unwrap_or_else(|e| e.into_inner());
+    let tags = tags.as_ref()?;
+    if tags.hover_only {
+        return None;
+    }
+    Some(prefixed(tags.teams.get(&uuid)?, shown))
+}
+
+/// Chat, join and leave lines. The hook supplies the real name even when the player uses a nickname.
 pub(crate) fn tagged_name(name: &str, shown: &Text) -> Option<Text> {
-    let uuid = {
-        let tags = TAGS.read().unwrap_or_else(|e| e.into_inner());
-        *tags.as_ref()?.players.get(&name.to_ascii_lowercase())?
+    let tags = TAGS.read().unwrap_or_else(|e| e.into_inner());
+    let tags = tags.as_ref()?;
+    let uuid = *tags.players.get(&name.to_ascii_lowercase())?;
+    let team = tags.teams.get(&uuid)?;
+    if !tags.hover_only {
+        return Some(prefixed(team, shown));
+    }
+    // show_entity needs advanced tooltips. Replace just the vanilla player hover with a
+    // show_text everyone sees. Leave other mods' tooltips alone.
+    match &shown.style.hover {
+        None => {}
+        Some(TextHover::Entity {
+            kind,
+            id,
+            name: Some(real),
+        }) if kind == "minecraft:player"
+            && *id == [(uuid >> 64) as u64, uuid as u64]
+            && **real == Text::literal(name) => {}
+        _ => return None,
+    }
+    let mut result = shown.clone();
+    result.style.hover = Some(TextHover::Text(Box::new(Text::literal(format!(
+        "{name}\nTeam: {team}"
+    )))));
+    Some(result)
+}
+
+/// Display only. Unlike configured reserved words, a staff title must account for the
+/// whole name or an underscore-delimited part, allowing a rank or a numeric suffix.
+fn staff_title(name: &str) -> bool {
+    use smp_nick::skeleton;
+    use std::sync::LazyLock;
+
+    static TITLES: LazyLock<HashSet<String>> = LazyLock::new(|| {
+        [
+            "admin",
+            "mod",
+            "mods",
+            "moderator",
+            "dev",
+            "devs",
+            "developer",
+            "helper",
+            "owner",
+            "staff",
+            "op",
+            "ops",
+            "operator",
+            "server",
+            "console",
+            "system",
+        ]
+        .into_iter()
+        .map(skeleton)
+        .collect()
+    });
+    let matches = |part: &str| {
+        let folded = skeleton(part);
+        // Strip digits before folding: e.g. the 1 in Admin1 would become an l.
+        let base = part.trim_end_matches(|c: char| c.is_ascii_digit());
+        TITLES.contains(&folded)
+            || (base != part && TITLES.contains(&skeleton(base)))
+            || [
+                "head", "lead", "senior", "sr", "junior", "jr", "chief", "super", "co",
+            ]
+            .iter()
+            .any(|rank| {
+                folded
+                    .strip_prefix(&skeleton(rank))
+                    .is_some_and(|rest| TITLES.contains(rest))
+            })
     };
-    tagged(uuid, shown)
+    matches(name) || (name.contains('_') && name.split('_').any(matches))
 }
 
 /// Works the prefixes out again when the teams or the switches changed; the players whose prefix did.
 fn renew_tags(smp: &mut Smp) -> HashSet<u128> {
     let on = smp.switches.on(Part::Teams);
-    let rules = &smp.name_rules;
     let Ok(teams) = &mut smp.teams else {
         return HashSet::new();
     };
     let on = on && teams.config.enabled && teams.config.prefixes;
-    if !teams.take_tags_changed() && on == with_tags(|t| t.on) {
+    let hover_only = teams.config.hover_only;
+    if !teams.take_tags_changed() && with_tags(|t| (t.on, t.hover_only)) == (on, hover_only) {
         return HashSet::new();
     }
     // A name founded before a word was blocked isn't put before everyone.
     let now = if on {
-        teams.tags(|n| smp_nick::word_refused(rules, "team name", n).is_none())
+        teams.tags(|n| {
+            smp_nick::word_refused(&smp.name_rules, "team name", n).is_none() && !staff_title(n)
+        })
     } else {
         HashMap::new()
     };
     with_tags(|t| {
         t.on = on;
+        let was_hover = std::mem::replace(&mut t.hover_only, hover_only);
         let old = std::mem::replace(&mut t.teams, now);
-        old.keys()
-            .chain(t.teams.keys())
-            .filter(|&u| old.get(u) != t.teams.get(u))
-            .copied()
-            .collect()
+        // Refreshing a Tab entry clears a custom list name, so compare only visible prefixes.
+        match (was_hover, hover_only) {
+            (true, true) => HashSet::new(),
+            (true, false) => t.teams.keys().copied().collect(),
+            (false, true) => old.into_keys().collect(),
+            (false, false) => old
+                .keys()
+                .chain(t.teams.keys())
+                .filter(|&u| old.get(u) != t.teams.get(u))
+                .copied()
+                .collect(),
+        }
     })
 }
 
@@ -405,6 +489,149 @@ mod tests {
         };
         out.extend(t.children.iter().map(flat));
         out
+    }
+
+    const ALEX: u128 = (42 << 64) | 7;
+
+    // Load the same old team records and config a server would see on upgrade.
+    fn load_tags(teams: serde_json::Value, names: &[&str]) -> HashSet<u128> {
+        use serde_json::json;
+        closed();
+        let config = json!({"teams": teams, "nicks": {"reserved": [], "blocked_words": ["boom"]}});
+        let mut records = json!({});
+        for (i, name) in names.iter().enumerate() {
+            let id = format!("{:032x}", ALEX + i as u128);
+            records[name.to_lowercase()] = json!({"name": name, "owner": id, "members": [id]});
+        }
+        let mut smp = super::super::console_tests::open_fixture(config, json!({"teams": records}));
+        renew_tags(&mut smp)
+    }
+
+    #[test]
+    fn hover_only_keeps_the_name_click_and_insertion_and_never_refreshes_tab() {
+        let _serial = super::super::STATE_TEST_LOCK
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        let changed = load_tags(serde_json::json!({"hover_only": true}), &["Reds"]);
+        joining(ALEX, "Alex");
+        for label in ["Alex", "~Sunny"] {
+            let mut shown = Text::literal(label).with_color(text::GOLD);
+            shown.style.click = Some(TextClick::SuggestCommand("/tell Alex ".into()));
+            shown.style.insertion = Some("Alex".into());
+            shown.style.hover = Some(TextHover::Entity {
+                kind: "minecraft:player".into(),
+                id: [42, 7],
+                name: Some(Box::new(Text::literal("Alex"))),
+            });
+            let mut result = tagged_name("Alex", &shown).unwrap();
+            let Some(TextHover::Text(tip)) = result.style.hover.take() else {
+                panic!("expected a tooltip visible without advanced tooltips");
+            };
+            assert_eq!(flat(&tip), "Alex\nTeam: Reds");
+            result.style.hover = shown.style.hover.clone();
+            assert_eq!(result, shown);
+            assert_eq!(tagged(ALEX, &shown), None);
+            for custom in [
+                TextHover::Text(Box::new(Text::literal("custom"))),
+                TextHover::Item {
+                    id: "minecraft:stone".into(),
+                    count: 1,
+                    components: None,
+                },
+            ] {
+                shown.style.hover = Some(custom);
+                assert_eq!(tagged_name("Alex", &shown), None);
+            }
+        }
+        assert!(changed.is_empty());
+        closed();
+    }
+
+    #[test]
+    fn staff_titles_are_hidden_but_substrings_are_shown_in_both_modes() {
+        let _serial = super::super::STATE_TEST_LOCK
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        // The configured reserved list is empty here. Its own substring rules still apply
+        // when configured, as do the server's blocked words (Boom).
+        let visible = [
+            "NoMods",
+            "DevSquad",
+            "Observers",
+            "Modern",
+            "Opal",
+            "Devils",
+            "Stafford",
+        ];
+        let hidden = [
+            "Admin",
+            "M0d",
+            "Mods",
+            "D3v",
+            "Devs",
+            "Helper",
+            "Owner",
+            "Staff",
+            "Moderator",
+            "Developer",
+            "Head_Mod",
+            "The_Staff",
+            "HeadMod",
+            "HeadDev",
+            "SrMod",
+            "Admin1",
+            "LeadHelper",
+            "SeniorMod",
+            "JuniorDev",
+            "JrMod",
+            "ChiefMod",
+            "SuperMod",
+            "CoOwner",
+            "Team_M0d123",
+            "Boom",
+        ];
+        let names = [visible.as_slice(), hidden.as_slice()].concat();
+        let mut mismatches = Vec::new();
+        for hover in [false, true] {
+            load_tags(
+                serde_json::json!({"prefixes": true, "hover_only": hover}),
+                &names,
+            );
+            for (i, &team) in names.iter().enumerate() {
+                let uuid = ALEX + i as u128;
+                joining(uuid, "Alex");
+                let shown = Text::literal("Alex");
+                let chat = tagged_name("Alex", &shown).is_some();
+                let tab = tagged(uuid, &shown).is_some();
+                let show = visible.contains(&team);
+                if (chat, tab) != (show, show && !hover) {
+                    mismatches.push((team, hover, chat, tab));
+                }
+            }
+        }
+        closed();
+        assert!(
+            mismatches.is_empty(),
+            "(team, hover_only, chat, tab): {mismatches:?}"
+        );
+    }
+
+    #[test]
+    fn prefixes_off_disables_both_modes() {
+        let _serial = super::super::STATE_TEST_LOCK
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        let shown = Text::literal("Alex");
+        for config in [
+            serde_json::json!({"prefixes": false}),
+            serde_json::json!({"prefixes": false, "hover_only": true}),
+        ] {
+            load_tags(config, &["Reds"]);
+            joining(ALEX, "Alex");
+            assert_eq!(tagged_name("Alex", &shown), None);
+            assert_eq!(tagged(ALEX, &shown), None);
+        }
+        closed();
     }
 
     #[test]

@@ -4,8 +4,8 @@
 // no cap), a `pvp` flag (off by default: a player's melee hit on a teammate is cancelled) and named homes, each
 // remembering who set it; the team may hold `homes_per_member` times its members' number. Names are 3 to 16
 // letters, digits or `_`, unique among teams, and pass the nickname filter's word rules (`smp_nick::word_refused`).
-// They show in team commands, in team chat and, as a `[Name]` prefix, before the members' names in chat and the Tab
-// list: `tags` says which, off for a team with `/team prefix off` and for all with the `prefixes` setting.
+// They show in team commands and team chat. `tags` gives the names to show as a prefix or tooltip unless the
+// owner turned it off with `/team prefix off` or the server disabled `prefixes`.
 //
 // Teams reach the rest of the SMP through three small answers, all single lookups: `trust_pairs` (the claims'
 // second trust set: the owners who switched `/claim trust-team true`, each with their team's members),
@@ -47,8 +47,10 @@ pub struct Config {
     pub max_members: usize,
     /// A team may hold this many homes for each of its members.
     pub homes_per_member: usize,
-    /// Members show their team's name before theirs in chat and the Tab list (unless their owner turned it off).
+    /// Show team names unless the team's owner turned them off.
     pub prefixes: bool,
+    /// When prefixes are on, show the team only on hover in chat and leave the Tab list alone.
+    pub hover_only: bool,
 }
 
 impl Default for Config {
@@ -59,6 +61,7 @@ impl Default for Config {
             max_members: 0,
             homes_per_member: 2,
             prefixes: true,
+            hover_only: false,
         }
     }
 }
@@ -305,7 +308,7 @@ impl Teams {
         std::mem::take(&mut self.tags_changed)
     }
 
-    /// The team name each member shows before theirs: none for a team that hides it, or whose name `allowed`
+    /// The team name each member shows: none for a team that hides it, or whose name `allowed`
     /// refuses.
     pub fn tags(&self, allowed: impl Fn(&str) -> bool) -> HashMap<u128, String> {
         self.data
@@ -1140,21 +1143,26 @@ impl Teams {
                 if !self.config.prefixes {
                     return vec![Out::Error("Team prefixes are off on this server.".into())];
                 }
+                let label = if self.config.hover_only {
+                    "team tooltip"
+                } else {
+                    "team prefix"
+                };
                 let hide = *setting == "off";
                 let Some(team) = self.data.teams.get_mut(&k) else {
                     return none();
                 };
                 if team.hide_prefix == hide {
-                    return vec![Out::Error(format!("The team prefix is {setting} already."))];
+                    return vec![Out::Error(format!("The {label} is {setting} already."))];
                 }
                 team.hide_prefix = hide;
                 self.changed = true;
                 self.tags_changed = true;
-                let mut out = vec![Out::Reply(format!("The team prefix is {setting} now."))];
+                let mut out = vec![Out::Reply(format!("The {label} is {setting} now."))];
                 out.extend(self.tell_team(
                     &k,
                     me.uuid,
-                    &format!("{} turned the team prefix {setting}.", me.name),
+                    &format!("{} turned the {label} {setting}.", me.name),
                 ));
                 out
             }
@@ -1331,7 +1339,11 @@ impl Teams {
                             HelpRow::suggest(
                                 "/team prefix on|off",
                                 "/team prefix ",
-                                "Show the team by your names.",
+                                if self.config.hover_only {
+                                    "Show the team on hover in chat."
+                                } else {
+                                    "Show the team by your names."
+                                },
                             ),
                             HelpRow::suggest(
                                 "/team rename <name>",
@@ -1652,6 +1664,19 @@ mod tests {
             say(&mut t, STEVE, 7, "team transfer Alex");
             assert!(say(&mut t, STEVE, 7, "team invite Kim").contains("owner and admins"));
         }
+    }
+
+    #[test]
+    fn hover_only_uses_the_owners_existing_switch() {
+        let mut t = reds();
+        t.config = serde_json::from_str(r#"{"hover_only":true}"#).unwrap();
+        assert!(say(&mut t, STEVE, 2, "team prefix off").contains("Only the team's owner"));
+        assert_eq!(t.tags(|_| true).len(), 2);
+        let (out, _) = run(&mut t, ALEX, 3, "team prefix off");
+        assert!(told(&out, STEVE).contains("team tooltip off"));
+        assert!(t.tags(|_| true).is_empty());
+        assert!(say(&mut t, ALEX, 4, "team prefix on").contains("team tooltip is on"));
+        assert_eq!(t.tags(|_| true).len(), 2);
     }
 
     #[test]

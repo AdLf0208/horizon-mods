@@ -702,8 +702,7 @@ impl Hooks for Mod {
         Flow::Continue
     }
 
-    /// A player's name in chat, join and leave lines: their team's prefix before it. Ahead of the permissions mod,
-    /// whose role prefix then goes before the team's.
+    /// Add the team prefix or tooltip before the permissions mod wraps the name with its role.
     #[listener(priority = 100)]
     fn player_name_format(
         &self,
@@ -717,7 +716,7 @@ impl Hooks for Mod {
         }
     }
 
-    /// The same in the Tab list.
+    /// Only visible team prefixes go in the Tab list.
     #[listener(priority = 100)]
     fn player_tab_list_name_format(
         &self,

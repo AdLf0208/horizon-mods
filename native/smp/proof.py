@@ -1439,7 +1439,8 @@ def claims_alone(ctl, resources, out, engine=None):
 def teams_alone(ctl, resources, out, engine=None):
     """Team admins and prefixes, from three clients: `[Reds]` before a member's name in chat, with a nickname, on the
     join line and in the Tab list (team-tab-on.png, team-tab-off.png); `/team prefix off` and `/smp off teams` take
-    it away; an admin invites and kicks a member but neither the owner nor what is the owner's."""
+    it away; an admin invites and kicks a member but neither the owner nor what is the owner's.
+    After switching to hover only, compare the visible line with the one before the team existed."""
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     root = Path(tempfile.mkdtemp(prefix="smp-proof-teams-"))
@@ -1533,6 +1534,27 @@ def teams_alone(ctl, resources, out, engine=None):
         r["joined"] = [l for l in alex.chat() if "Steve joined the game" in l][-1]
         assert "[Reds] Steve" in r["left"] and "[Reds] Steve" in r["joined"], r
         said(alex, "/team info", "Admins: Steve")
+        # Hover only: the client exposes plain chat, so the unit test checks the tooltip itself.
+        steve.quit()
+        alex.quit()
+        server.stop()
+        config_path = server.folder / "world" / "horizon-smp" / "config.json"
+        config = json.loads(config_path.read_text())
+        config["teams"]["hover_only"] = True
+        config_path.write_text(json.dumps(config))
+        server.start()
+        alex.join(port)
+        steve.join(port)
+        r["hover chat"] = heard(steve, alex, "before any team")
+        assert r["hover chat"] == r["no team"], r
+        r["hover join"] = [l for l in alex.chat() if "Steve joined the game" in l][-1]
+        assert "[Reds]" not in r["hover join"], r
+        tab("team-tab-hover.png")
+        steve.quit()
+        time.sleep(5)
+        r["hover leave"] = [l for l in alex.chat() if "Steve left the game" in l][-1]
+        assert "[Reds]" not in r["hover leave"], r
+        said(alex, "/team prefix off", "The team tooltip is off now")
         r["result"] = "ok"
         return r
     finally:

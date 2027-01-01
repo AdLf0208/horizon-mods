@@ -67,7 +67,7 @@ header and footer).
 | `/team invite <player>`, `/team accept [team]`, `/team deny [team]` | the owner or an admin asks a player on (60 s, a clickable chat line like `/tpa`); the invitee answers |
 | `/team leave`, `/team kick <player>`, `/team transfer <player>`, `/team disband` | leave (the owner can't until they transfer or disband); the owner or an admin removes a member (offline ones too; only the owner removes an admin); the owner hands the team over, or removes it with its homes and claim trust (asks to confirm within 15 s) |
 | `/team promote <player>`, `/team demote <player>` | owner: makes a member an admin of the team, or a plain member again (offline ones too); the team is told |
-| `/team prefix on\|off` | owner: whether the members' names show `[Team]` before them in chat and the Tab list (on by default); the team is told |
+| `/team prefix on\|off` | owner: show or hide the team's prefix or tooltip for all members (on by default) |
 | `/team info [team]`, `/team list [page]` | the owner, admins and members of a team; every team, the biggest first, 10 a page |
 | `/team pvp on\|off` | owner or an admin: whether teammates' melee, arrow and trident hits hurt each other (off by default); applies at once, the team is told |
 | `/team chat <message>`, `/tc`, `/tc <message>` | one message to your team; `/tc` switches your chat between your team and everyone |
@@ -392,7 +392,7 @@ the spawn.
 **Teams.** `/team create <name>` founds a team for free. A player is in at most one; a team has one owner, any number
 of members, some of them admins, a `pvp` flag and homes. A name is 3 to 16 letters, digits or `_`, unique among teams (any case), and passes
 the nickname filter's word rules (`nicks.reserved`, `nicks.blocked_words`, look-alikes read as their letters). It
-shows in team commands, in team chat and as the members' prefix (below). The owner or an admin invites a player who is on
+shows in team commands, in team chat and by members' names (below). The owner or an admin invites a player who is on
 (`/team invite`): a chat line with **[Accept]** and **[Deny]**, valid for `invite_seconds`. Leaving or being kicked ends
 the player's team claim trust and use of the team's homes at once; the homes they set stay with the team. The owner
 can't leave: `/team transfer <player>` first, or `/team disband`, which asks to be run again within 15 seconds.
@@ -406,13 +406,21 @@ kicks plain members (not the owner or another admin), switches PvP, and moves or
 promoting, transferring and disbanding stay the owner's. An admin who leaves, is kicked or becomes the owner is no
 admin any more, and invitations they sent that wait for an answer lapse when they lose the role.
 
-*Prefix.* A member's name reads `[Team] name` in public chat, `/me`, `/msg`, join, leave and death lines and the Tab
-list, with their nickname if they have one. A role prefix of the `permissions` mod goes before it
-(`[Admin] [Team] name`). `/team prefix off` hides it for the whole team, `teams.prefixes` for the server, and
-`/smp off teams` while teams are off. The Tab list follows within a second. A team whose name today's word rules
-refuse (`nicks.reserved`, `nicks.blocked_words`) shows none. The name over a player's head doesn't show it, and the
-world's scoreboard teams aren't used. A change sends the player's Tab entry again by clearing a list name set through
-`player_set_list_name`, as the permissions mod does.
+*Team names.* By default members appear as `[Team] name` in public chat, `/me`, `/msg`, join, leave and death lines
+and the Tab list. Nicknames still work. A role prefix from the `permissions` mod goes first (`[Admin] [Team] name`).
+Changing the prefix refreshes the Tab entry within a second and clears a list name set through `player_set_list_name`.
+
+For hover only, set `"hover_only": true` inside `teams` in `config.json` and restart. Leave `prefixes` on.
+Chat and join/leave lines look the same as for a player without a team. Hovering over `Alex` or Alex's nickname
+`~Sunny` shows `Alex` on the first line and `Team: Reds` on the second. Clicking still suggests `/tell Alex `.
+The Tab list is left alone. A custom hover from another mod takes precedence.
+
+In either mode, `/team prefix off` hides the team for all its members. Set `"prefixes": false` to hide all teams.
+The existing `nicks.reserved` and `nicks.blocked_words` rules still apply, including their substring matches.
+A separate display rule hides staff titles when the whole name or an underscore-separated part reads as a title,
+a rank plus title, or a title plus digits (for example `M0d`, `The_Staff`, `HeadMod` or `Admin1`). This rule allows
+`NoMods` and `DevSquad`. It does not rename teams or affect team creation. Neither mode changes overhead names or
+uses scoreboard teams.
 
 *Claim trust.* `/claim trust-team true` (the claim owner's choice, off by default) makes all of the owner's land open
 to every member of their team, as if they were each `/trust`ed: a second lookup beside `/trust`, rebuilt whenever
@@ -433,7 +441,8 @@ chat is public again. `/smp off teams` and
 | `invite_seconds` | `60` | how long an invitation lasts |
 | `max_members` | `0` | most members a team has (0: no cap) |
 | `homes_per_member` | `2` | the team's home cap is this times its members |
-| `prefixes` | `true` | members show `[Team]` before their name in chat and the Tab list |
+| `prefixes` | `true` | show team names, by default as `[Team]` in chat and the Tab list. `false` disables both modes |
+| `hover_only` | `false` | with prefixes enabled, show the team only on hover. The text tooltip replaces the player entity hover, so advanced tooltips lose the player type and UUID and client mods no longer get that entity event |
 
 Not part of teams: coloured name tags (vanilla scoreboard teams), a team bank,
 team-owned land, and blocking friendly fire from arrows and potions.
@@ -740,3 +749,10 @@ server is the owners' decision.
   `teams.prefixes: false` for the server. **On by default, existing teams included.**
 - Going back to an older version keeps the teams but drops their admins and prefix switches at its next save. No mod
   API change.
+
+### 0.45.0
+
+- Teams can show on hover only. Existing `prefixes` settings still work. Staff titles are hidden in both modes.
+- Upgrading from 0.43 turns on visible prefixes for existing teams unless configured otherwise. Set `hover_only`
+  before starting to avoid visible tags. Version 0.44 ignores `hover_only` and shows prefixes if enabled.
+  Version 0.43 has neither display mode and drops team admins and per-team prefix switches on its next team save.

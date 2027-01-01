@@ -8437,6 +8437,15 @@ mod console_tests {
     }
     mod_api::impl_server_host_areas!(ConsoleTestHost, except(services, config));
 
+    pub(super) fn open_fixture(config: serde_json::Value, teams: serde_json::Value) -> Smp {
+        let dir = scratch_world("teams");
+        std::fs::write(dir.join("config.json"), config.to_string()).unwrap();
+        std::fs::write(dir.join("teams.json"), teams.to_string()).unwrap();
+        let smp = open(dir.clone(), &ConsoleTestHost::new());
+        std::fs::remove_dir_all(dir).unwrap();
+        smp
+    }
+
     fn scratch_world(name: &str) -> PathBuf {
         let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
             .join("target/test-scratch")
