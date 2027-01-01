@@ -48,6 +48,7 @@ Wayfinder gives you a fast, native corner map and a full-screen world chart that
 - Client-side native mod for **Horizon 26.4.1** (API 0.2).
 - English and Polish interface.
 - Terrain regions (`.wfd` v4), pin archives (`pins/` JSON v2) and preferences are stored per world or server, per dimension and per chart under Wayfinder's own data folder.
+- Singleplayer worlds that are deleted and recreated under the same save folder name get a fresh map archive instead of merging with the old world's tiles.
 - Terrain tiles are cached in GPU region textures with LOD levels; region files load progressively and compress with LZ4.
 - **Multiplayer:** some features (such as the entity radar, underground layers and slime-chunk overlay) may be disallowed on certain multiplayer servers — check server rules before enabling or using them online.
 - **Native source mod:** runs with your account permissions and is compiled locally by the launcher against the pinned Horizon SDK. Original Rust code and pixel art; no Minecraft/Mojang code or assets are included.
@@ -67,6 +68,19 @@ screenshots = [
   "screenshots/wayfinder/3-map-drawer.png",
   "screenshots/wayfinder/4-waypoint-editor.png",
 ]
+
+[[versions]]
+version = "0.1.2"
+published = "2027-01-01"
+game = "26.4.1"
+file = "wayfinder-0.1.2.hmod"
+sha256 = "248775e9c5831b3d47df2df04f1b27abd9f960c333e076094c9fef3c19ccabde"
+signature = """
+untrusted comment: signature from rsign secret key
+RURiVhw7BB5PqO1TvBdFOuxe/OcUDqvvjlZYHLZbSlpYadS5NP1N4l/7QRYhJ9q1uKnFVC+e5D9MQSW9yb379C/yB3U8mMq+mwQ=
+trusted comment: wayfinder 0.1.2
+lEzYOucIrcmDiwy8khCGWr0V2IUnVSIzEUxjcMovp9M1HN4Q1eQjqc1/RCw6DWvAlt8LXC2wUj801c1QhT3uCQ=="""
+changelog = "World archive rotation for deleted or recreated singleplayer saves, safer storage flush retention, fixed pin-group delete confirmation, no typed character leak when creating a pin with B, modifier-aware keybindings, clickable paired pins, canonical cave scan windows clipped by render depth, state-aware overlay coalescing, bounded and cancellable map export with a dedicated cache, bounded caches and hardened chat links. Pinned to Horizon a397cae (26.4.1) and portable across newer nightlies (verified with fits on 0632bb9)."
 
 [[versions]]
 version = "0.1.1"
