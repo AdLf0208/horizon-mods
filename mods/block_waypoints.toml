@@ -5,12 +5,13 @@ summary = "Waypoints made of real blocks, outlined in the world, with folders an
 description = """
 Mark the blocks that matter instead of a point in the air. A waypoint can be one block or a whole build: hold the key and sweep over it, and its shape is outlined in the world with a name, an icon and the distance.
 
-**Multiplayer:** some servers don't allow maps, waypoints or seeing other players. Check the server's rules before you use this mod there.
+**Multiplayer:** some servers don't allow maps, cave maps, waypoints or seeing other players. Check the server's rules before you use this mod there.
 
 ## Waypoints
 
 - **H** makes a waypoint of the block you look at. Hold and sweep to add more blocks; press it on a waypoint's block to take that block out again.
-- **J** opens the list, with search, folders, colours, item icons, hide, delete and undo.
+- **J** opens the list, with search, folders, colours, item icons, hide, delete and undo. A button in each row opens the world map at that waypoint.
+- **Share** sends a waypoint's name and coordinates to chat, after a confirming click. Players with the mod can take it over from there with a button.
 - After you respawn, a waypoint marks where you died. The last five are kept.
 - Outlines, labels, size and range are in the settings, and one key (yours to choose) hides everything.
 
@@ -19,12 +20,14 @@ Mark the blocks that matter instead of a point in the air. A waypoint can be one
 - **M** opens the world map. It records the terrain around you and keeps it per world or server. Drag to move, wheel to zoom, right click for a new waypoint, click a waypoint to edit it.
 - The corner map is off at first; a button on the world map turns it on. Corner, size, zoom, shape and turning are in the settings.
 - Other players on the maps: **off at first**. When you turn it on, it shows only what the server already sends your game: players near you, and those on its locator bar.
+- The Nether is mapped in layers 16 blocks high, and the world map shows your other dimensions too.
+- Caves: **off at first**. When you turn them on, the map shows the layer you are in while you are under the ground. That includes caves you have not been in, so check the server's rules first.
+- Click a player on the world map to set a waypoint there or to follow them.
+- Save the map as a PNG: what you see, or all of it.
 
 ## Good to know
 
-- Client-side. Everything stays on your computer in the mod's own data folder; the mod sends nothing over the network.
-- The Nether is not recorded yet, and caves are not shown.
-- A new world with the same folder name as a deleted one starts with the old one's map and waypoints.
+- Client-side. Waypoints, maps and pictures stay on your computer in the mod's own data folder. The only thing the mod sends is the chat line when you share a waypoint.
 - Using another minimap mod too? Put the two in different corners.
 - English and German.
 
@@ -39,6 +42,14 @@ icon = "icons/block_waypoints.png"
 categories = ["utility"]
 tags = ["waypoints", "map", "minimap", "worldmap", "death", "client-side"]
 screenshots = ["screenshots/block_waypoints/world.png", "screenshots/block_waypoints/map.png", "screenshots/block_waypoints/list.png"]
+
+[[versions]]
+version = "0.5.0"
+published = "2027-01-01"
+game = "26.4.1"
+file = "block_waypoints-0.5.0.hmod"
+sha256 = "6c21bf07065b34efbd8925cff5dca83735376718cbdeb61594c50346d37669b9"
+changelog = "Cave layers on the map (off at first), sharing waypoints in chat, from the list to the map, clicking players on the map, labels that no longer cover each other, and the map as a PNG. Also the Nether in layers, other dimensions on the world map, a separate map for a new world in a deleted one's folder, and no more stutter when the map is saved."
 
 [[versions]]
 version = "0.3.1"
