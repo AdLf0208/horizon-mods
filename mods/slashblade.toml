@@ -1,0 +1,76 @@
+id = "slashblade"
+kind = "mod"
+name = "SlashBlade Horizon"
+summary = "Unofficial SlashBlade: Resharped port: katana combos, Slash Arts, summoned swords, and named blades you refine, collect and display."
+description = """
+Draw, slash and sheathe. SlashBlade adds katana with their own move set, from simple ground combos to sword waves and rings of summoned swords.
+
+SlashBlade Horizon is an unofficial port of [SlashBlade: Resharped](https://github.com/0999312/SlashBlade_Resharped) 1.9.68 to Horizon. It isn't made or supported by the original SlashBlade or Resharped teams.
+
+## How you fight
+
+- **Chain combos.** Press **Use** again and again, and change the timing to switch combos. Add Sneak and a direction for moves such as Rapid Slash and Upper Slash, then keep going in the air.
+- **Release a Slash Art.** Hold **Use**, then let go. Each blade has its own art: Judgement Cut, Sakura End, Void Slash, Circle Slash, Drive, Vertical Drive, Wave Edge or Piercing.
+- **Summon Mirage Blades.** Press the middle mouse button to fire one, or hold it for a ring of Spiral Swords. Other key combinations bring Storm, Blistering and Heavy Rain Swords. You need a working Bewitched blade with the Power enchantment, and each use costs Proud Soul.
+- **Move like a swordmaster.** Sneak locks on to a target. The Special Move key (**V**) dodges or teleports you to the target. You can jump off enemies and walls, and a blade with Thorns can guard.
+- **Raise your rank.** Landing hits takes you from D to SSS. Getting hit lowers your rank.
+
+## Learn the moves in game
+
+There is no guidebook. Open **Advancements** and choose the **Slash Blade** tab instead. Each move has an entry that shows how to do it with your own key settings.
+
+## Make a blade your own
+
+- **Start simple.** Craft a wooden blade from a wooden sword and two logs, then work up to the white blade and the Nameless blade.
+- **Earn Proud Soul.** Blades remember their kills and collect Proud Soul from them.
+- **Refine at an anvil.** Add Proud Soul materials to raise a blade's refine level, attack and durability.
+- **Hunt for named blades.** Craft Muramasa, Tagayasan, Ruby and others, take a broken Yamato from the Ender Dragon and repair it, or try for Sange from the Wither.
+- **Put them on show.** Six blade stands hold your collection on the floor or a wall.
+
+## Settings
+
+Open **Options → Mods → SlashBlade: Resharped → Config** to change keys, damage, Mirage Blade costs, passive repair, refining and drops. On a server, only operators can change the gameplay settings. Hitting friendly mobs and other players is off by default.
+
+## Good to know
+
+- Made for Horizon on Minecraft 26.4.1. In multiplayer, install the same version on the server and for every player.
+- Yasha, Yasha -Kikouku- and the Agito and Orotiagito blades depend on drops from Twilight Forest mobs. Without those mobs, you can only get them with commands. Screenshot 1 shows Yasha.
+- Named blades aren't in the Creative inventory.
+- Some named blades show an extra hilt on the empty scabbard or a square plate by the guard. This is only visual.
+- Java add-ons and data packs that add custom blades don't work, and there is no JEI or EMI integration.
+- On a dedicated server, set `allow-flight=true` so long air combos don't get players kicked.
+- Back up your world before you update.
+
+## Credits and licenses
+
+SlashBlade was created by Furia, also known as flammpfeil and Ferne. SlashBlade: Resharped is by the MMF-Group (M Mysterious Mountain Forging-shop Group). Please report problems with this port here, not to them.
+
+- **Code:** Horizon-specific code is MIT. The port is based on SlashBlade: Resharped, MIT, © 2024 M Mysterious Mountain Forging-shop Group. Motion playback follows NyMmd, MIT, © 2008–2012 nyatla.
+- **Artwork.** The blade and scabbard models, item icons, blade stands, textures, animations and visual effects were made anew for Horizon and released under MIT. [Third-party notices](https://github.com/yu1745/slashblade-horizon/blob/v1.9.68/mod/NOTICE.md) cover upstream components and the Horizon SDK.
+"""
+authors = ["Furia (flammpfeil)", "MMF-Group", "yu1745"]
+owners = ["yu1745"]
+owner_ids = [43715680]
+license = "MIT"
+source = "https://github.com/yu1745/slashblade-horizon"
+icon = "icons/slashblade.png"
+categories = ["equipment", "adventure"]
+tags = ["slashblade", "katana", "sword", "combat", "combo", "slash-arts", "mirage-blades", "weapons", "port"]
+screenshots = [
+  "screenshots/slashblade/01-sakura-end-in-the-dojo.jpg",
+  "screenshots/slashblade/02-move-list-with-controls.png",
+  "screenshots/slashblade/03-upper-slash-with-yamato.jpg",
+  "screenshots/slashblade/04-vertical-drive-wave.jpg",
+  "screenshots/slashblade/05-spiral-swords-at-night.jpg",
+  "screenshots/slashblade/06-blades-on-stands.png",
+  "screenshots/slashblade/07-refining-at-the-anvil.png",
+  "screenshots/slashblade/08-in-game-settings.png",
+]
+
+[[versions]]
+version = "1.9.68"
+published = "2027-01-01"
+game = "26.4.1"
+file = "slashblade-1.9.68.hmod"
+sha256 = "1a0b5ef188940fed5e02a9bb989758a350aa2c1f7995f5de5d600f34c3358a6c"
+changelog = "First Horizon Registry release, with redrawn artwork and in-game configuration."
