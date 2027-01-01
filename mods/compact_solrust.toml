@@ -1,0 +1,44 @@
+id = "compact_solrust"
+kind = "native-mod"
+name = "Compact SolRust"
+summary = "Three solar arrays and three solar hats for InRustrialCraft 2, each as strong as 8, 64 or 512 solar panels."
+description = """
+# Compact SolRust
+
+Solar arrays for InRustrialCraft 2 on the Horizon engine, one each for low, medium and high voltage, that take the
+place of 8, 64 or 512 solar panels, and solar hats that charge the electric armour worn with them.
+
+## Upstream License & Credits
+- Original mod: [CompactSolars](https://github.com/cpw/compactsolars) by cpw, after an idea by Zippinus, later kept by ProgWML6.
+- License: GNU General Public License, version 3. The full text is in `LICENSE.txt`.
+"""
+authors = ["Jonathan Stoff (@JonathanLStoff)", "cpw (CompactSolars)", "Rekkit Contributors"]
+owners = ["JonathanLStoff"]
+owner_ids = [94483749]
+license = "GPL-3.0-only"
+source = "https://github.com/JonathanLStoff/compact_solrust"
+icon = "icons/compact_solrust.png"
+screenshots = ["screenshots/compact_solrust/01_overview_front.png", "screenshots/compact_solrust/02_overview_back.png", "screenshots/compact_solrust/03_blocks_section_1.png", "screenshots/compact_solrust/04_inventory_items_1.png"]
+key = "RWSnKDTLhdxmTapChKxH2f9JUbqpW+gJfH+QqrVcnVYq822xUpJB3G9Z"
+categories = ["technology"]
+tags = ["horizon"]
+
+[[versions]]
+version = "0.1.1"
+published = "2026-12-31"
+game = "26.4.1"
+file = "compact_solrust-0.1.1.hmod"
+sha256 = "938b84d7ec5fd582613c85484e8c496f15a0aeaafa2d7fe8c3458e789f7b5725"
+changelog = """
+- Ready Blood Rust, Compact SolRust and Oxidized Chests for Horizon; hold mods with copied parts
+- fix(registry): credit and link the original on every new and update PR
+- chore(submodules): graduate compact_solrust to JonathanLStoff/compact_solrust submodule
+
+Pinned to Horizon `fbf1ec3bd1fa` / mixins `4b21053b` for Minecraft 26.4.1 (sha256 `938b84d7ec5fd582613c85484e8c496f15a0aeaafa2d7fe8c3458e789f7b5725`).
+"""
+signature = """
+untrusted comment: signature from minisign secret key
+RUSnKDTLhdxmTbYF+cY3+gMgOLSTGRiSJzjIh0c1cUDmdRsXExTfkTTK0X0HvGofwEPr0iOzEJpIXtf9GkrNnKvzpO2YWA0WnQA=
+trusted comment: compact_solrust 0.1.1 compact_solrust-0.1.1.hmod
+MGlmQaU0+qPZqs8ij2u6PLcMwUQaB6oJpoe6/ZYi64wYYBSaawB1VXKg6F3QHan7ILTDXkQ+z7Y5WjPRsYOiAg==
+"""
