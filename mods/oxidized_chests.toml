@@ -1,0 +1,44 @@
+id = "oxidized_chests"
+kind = "native-mod"
+name = "Oxidized Chests"
+summary = "Seven storage chests from iron to obsidian, with in-place upgrades that move their contents up a tier."
+description = """
+# Oxidized Chests
+
+Storage chests of seven tiers, from iron to obsidian, that open with a lid animation, scatter their contents when broken and
+upgrade in place with matching upgrade items.
+
+## Upstream License & Credits
+- Original mod: [Iron Chests](https://github.com/cpw/ironchest) by cpw, based on an original idea by Lishid.
+- License: GNU General Public License, version 3. The full text is in `LICENSE.txt`.
+"""
+authors = ["Jonathan Stoff (@JonathanLStoff)", "cpw (Iron Chests)", "Rekkit Contributors"]
+owners = ["JonathanLStoff"]
+owner_ids = [94483749]
+license = "GPL-3.0-only"
+source = "https://github.com/JonathanLStoff/oxidized_chests"
+icon = "icons/oxidized_chests.png"
+screenshots = ["screenshots/oxidized_chests/01_overview_front.png", "screenshots/oxidized_chests/02_overview_back.png", "screenshots/oxidized_chests/03_blocks_section_1.png", "screenshots/oxidized_chests/04_inventory_items_1.png"]
+key = "RWSnKDTLhdxmTapChKxH2f9JUbqpW+gJfH+QqrVcnVYq822xUpJB3G9Z"
+categories = ["technology"]
+tags = ["horizon"]
+
+[[versions]]
+version = "0.1.1"
+published = "2026-12-31"
+game = "26.4.1"
+file = "oxidized_chests-0.1.1.hmod"
+sha256 = "9d12163a97203e9c7d5edcf94196476c66fd382f617dd0beec9a27ba3c83e75b"
+changelog = """
+- Ready Blood Rust, Compact SolRust and Oxidized Chests for Horizon; hold mods with copied parts
+- fix(registry): credit and link the original on every new and update PR
+- chore(submodules): graduate oxidized_chests to JonathanLStoff/oxidized_chests submodule
+
+Pinned to Horizon `fbf1ec3bd1fa` / mixins `4b21053b` for Minecraft 26.4.1 (sha256 `9d12163a97203e9c7d5edcf94196476c66fd382f617dd0beec9a27ba3c83e75b`).
+"""
+signature = """
+untrusted comment: signature from minisign secret key
+RUSnKDTLhdxmTf02DDugZ7klwBbb/bOfqZ0xX3bNsT/wRyn2MVJAjYNc1Ls4QFj/hlWf2ek+Zlz9zBMGP+MVE9XmueR4qEjAzQE=
+trusted comment: oxidized_chests 0.1.1 oxidized_chests-0.1.1.hmod
+Onqw3bFD7NrlsdKo+cn2Bjzo4OubWVjJ6jfLJSfkFXkhebEl4391I4shJ0vJTdZCscQgkDQ/cPFW7zQsXSl0DQ==
+"""
