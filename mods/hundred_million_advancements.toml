@@ -1,0 +1,41 @@
+id = "hundred_million_advancements"
+kind = "mod"
+name = "100M Advancements"
+summary = "100 million Survival advancements with a zoomable vanilla-style atlas, rapid toasts, and a 60-minute Advancement Race."
+description = """
+A Horizon port of [100-million-advancements](https://github.com/KentBrought/100-million-advancements) by KentBrought (MIT), tracking **100,000,000 Survival advancements** directly in client-side WebAssembly with zero datapack bloat.
+
+- **100,000,000 advancements** across three layers: 320,000 base Survival entries, 60,000,000 Hand Pairs, and 39,680,000 Field Stations.
+- **Full-screen Advancement Atlas (`L`)** in Minecraft's native style: smooth zoom and pan (with raster overview when zoomed out), live search across all 100M entries, 20 category tabs plus All, woven classic survival and finale subtrees, and an **Earned** filter that folds progress into a compact branching tree. You can switch back to the standard vanilla advancements screen anytime in **Options -> Mods -> 100M Advancements**.
+- **Bursting toast column** using vanilla advancement toasts and throttled chat announcements.
+- **60-minute Advancement Race**: title-screen setup that opens Create World directly with an armed-race banner, live boss-bar HUD and countdown timer, 49 tiers, and a race scorecard featuring a 3D player model preview and screenshot capture.
+- **Commands:** `/100m open`, `/100m race`, `/100m race stop`, `/100m stats`, `/100m reset` (also `/adv100m`).
+- **Languages:** English and Russian.
+
+**Multiplayer:** Tracking is **singleplayer-only by default** so it stays quiet on multiplayer servers. An optional toggle in **Options -> Mods -> 100M Advancements** enables client-side tracking in multiplayer; it only reads local client state and never sends packets or alters gameplay, though players should still check server rules before enabling client mods on servers they do not run.
+
+**Credits & Licence:** Logic and advancement catalog ported from [100-million-advancements](https://github.com/KentBrought/100-million-advancements) by KentBrought (MIT). No Minecraft or Mojang game-data tables are bundled; the mod icon is original artwork and in-game UI draws only from the player's own Minecraft resource sprites at runtime.
+
+A sandboxed WebAssembly mod: install it from the launcher's Mods page with nothing to build.
+"""
+authors = ["fosoaq", "KentBrought"]
+owners = ["fosoaq"]
+owner_ids = [68387943]
+license = "MIT"
+source = "https://github.com/fosoaq/hundred-million-advancements/tree/horizon-26.4.1"
+icon = "icons/hundred_million_advancements.png"
+categories = ["adventure", "utility"]
+tags = ["advancements", "race", "survival", "ui", "port"]
+screenshots = [
+  "screenshots/hundred_million_advancements/atlas.png",
+  "screenshots/hundred_million_advancements/earned.png",
+  "screenshots/hundred_million_advancements/race_results.png",
+]
+
+[[versions]]
+version = "0.2.0"
+published = "2027-01-01"
+game = "26.4.1"
+file = "hundred_million_advancements-0.2.0.hmod"
+sha256 = "825b0363a2c5f010bc49e31d806f1e5ee662215a03e127338e5f82d06c78cd66"
+changelog = "Initial sandboxed WebAssembly release for Horizon Nightly 2027-01-01 (0632bb9, Minecraft 26.4.1): 100M Survival advancements, zoomable vanilla-style Atlas with woven trees and compact Earned tree folding, rapid toast column, 60-minute Advancement Race with 3D player scorecard, and per-world persistence via Host::data_files()."
