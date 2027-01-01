@@ -1,0 +1,37 @@
+id = "rustbm"
+kind = "native-mod"
+name = "RustBM"
+summary = "Explosives, missiles, radar and sentries."
+description = """
+# RustBM
+
+Explosives, missiles, radar and sentries.
+
+Based on [ICBM](https://github.com/BuiltBrokenModding/ICBM-Classic) by Calclavia.
+
+Includes code from ICBM-Classic, Copyright (c) 2023 Built Broken Modding, under the [MIT licence](https://github.com/JonathanLStoff/rustbm/blob/main/NOTICE).
+"""
+authors = ["Jonathan Stoff (@JonathanLStoff)", "Rekkit Contributors"]
+owners = ["JonathanLStoff"]
+owner_ids = [94483749]
+license = "MIT"
+source = "https://github.com/JonathanLStoff/rustbm"
+icon = "icons/rustbm.png"
+screenshots = ["screenshots/rustbm/01_overview_front.jpg", "screenshots/rustbm/02_overview_back.png", "screenshots/rustbm/03_blocks_section_1.jpg", "screenshots/rustbm/04_blocks_section_2.png", "screenshots/rustbm/05_inventory_items_1.png", "screenshots/rustbm/06_inventory_items_2.png", "screenshots/rustbm/07_inventory_items_3.png", "screenshots/rustbm/08_missiles.png"]
+key = "RWSnKDTLhdxmTapChKxH2f9JUbqpW+gJfH+QqrVcnVYq822xUpJB3G9Z"
+categories = ["technology", "equipment"]
+tags = ["horizon"]
+
+[[versions]]
+version = "0.1.2"
+published = "2027-01-01"
+game = "26.4.1"
+file = "rustbm-0.1.2.hmod"
+sha256 = "073a96b0430f97a229e38a130646d25d0a1648d025f0c5d8d993e022c77b4ed5"
+changelog = "Release 0.1.2 for Minecraft 26.4.1."
+signature = """
+untrusted comment: signature from minisign secret key
+RUSnKDTLhdxmTdfuSkwvxmrlHMe2HTh9x9vdLLzoKmD9a8UoHfdlCJEcHosEfjbVDvhhSRYzPDKBwRNZ3eTwgzjOp5HwQZEZywE=
+trusted comment: rustbm 0.1.2 rustbm-0.1.2.hmod
+2RA9d/y9ZKjZ15TNSTSvoQcxX4Agss+f0cjPlz/N/3KQ3iLiXXAXmXZQIwde5xB0n/8YAUMDNDbEK9kuCBNRCA==
+"""
