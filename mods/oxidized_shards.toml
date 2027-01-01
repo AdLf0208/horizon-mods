@@ -1,0 +1,43 @@
+id = "oxidized_shards"
+kind = "native-mod"
+name = "Oxidized Shards"
+summary = "Collect the souls of the mobs you kill in a shard, then put it in a soul cage to make a spawner."
+description = """
+# Oxidized Shards
+
+Collect the souls of the mobs you kill in a shard, then put it in a soul cage to make a spawner.
+
+## Original mod
+- [Soul Shards](https://github.com/ShadwDrgn/SoulShards) by ShadwDrgn.
+"""
+authors = ["Taylor Gratzer (@Nickardson)", "Jonathan Stoff (@JonathanLStoff)", "Rekkit Contributors"]
+owners = ["JonathanLStoff"]
+owner_ids = [94483749]
+license = "MIT"
+source = "https://github.com/JonathanLStoff/oxidized_shards"
+icon = "icons/oxidized_shards.png"
+screenshots = ["screenshots/oxidized_shards/01_blocks_showcase.jpg", "screenshots/oxidized_shards/02_creative_inventory.png"]
+key = "RWSnKDTLhdxmTapChKxH2f9JUbqpW+gJfH+QqrVcnVYq822xUpJB3G9Z"
+categories = ["technology"]
+tags = ["horizon"]
+
+[[versions]]
+version = "0.1.24"
+published = "2027-01-01"
+game = "26.4.1"
+file = "oxidized_shards-0.1.24.hmod"
+sha256 = "eabd419ac78b48e36192fb9b8fd97f4703252b676c559eff563cf68d249b8f71"
+changelog = """
+- chore(submodules): sync oxidized_shards to d10eccf0f848 with contributor credits
+- chore(submodules): sync oxidized_shards to 6b98e6f4e7a3 with contributor credits
+- chore: raise versions of the mods with new textures
+- feat(assets): draw the last original-looking blocks, screens and effects
+
+Pinned to Horizon `fbf1ec3bd1fa` / mixins `4b21053b` for Minecraft 26.4.1 (sha256 `eabd419ac78b48e36192fb9b8fd97f4703252b676c559eff563cf68d249b8f71`).
+"""
+signature = """
+untrusted comment: signature from minisign secret key
+RUSnKDTLhdxmTfzJObZWwdbCsmEI4yAHS+ZXKXzrupfy0wS+7RTECf5XPFsbNb8EOEQ/ZNihtgJklFMEKGYW3TG4o/3GzeKh8g0=
+trusted comment: oxidized_shards 0.1.24 oxidized_shards-0.1.24.hmod
+xzIjjBdbVkmn4cTcNlulfhOmNQaahUjaLm1Va6bQmOvTy4JswOJ91/xhNL+/b9vTIWZ7cXXYLBakxlLEwGAgDA==
+"""
