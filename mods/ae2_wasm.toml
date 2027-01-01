@@ -1,0 +1,76 @@
+id = "ae2_wasm"
+kind = "mod"
+name = "AE2 Horizon"
+summary = "Unofficial Applied Energistics 2 port with a full bilingual guidebook, interactive 3D scenes, ME storage, autocrafting and spatial storage."
+description = """
+Store everything in one searchable network, then let that network craft for you.
+
+AE2 Horizon is an unofficial port of [Applied Energistics 2](https://github.com/AppliedEnergistics/Applied-Energistics-2) to Horizon, based on AE2 19.2.18. It isn't made or supported by the original AE2 team.
+
+
+The in-game guidebook has 125 pages each in English and Simplified Chinese. It covers getting started, network mechanics, machines and example setups, with recipe cards and 203 interactive 3D scenes you can rotate and zoom. Open it one of two ways.
+
+- put a book in a Charger to make the guide, or
+- hold **G** while pointing at an AE2 item to go to its page.
+
+New to AE2? Start with **Getting Started**. It takes you from your first meteorite to a working network.
+
+
+- **ME storage.** Put storage cells in ME Drives, then search, sort, store and take out items and fluids from one terminal.
+- **Autocrafting.** Save recipes as patterns, ask for the finished item, and a Crafting CPU works through the steps. Molecular Assemblers handle crafting, smithing and stonecutting. Processing patterns send ingredients to other machines.
+- **Networks and channels.** Connect controllers, cables, buses, interfaces and terminals. P2P tunnels carry channels, items, fluids, energy, redstone and light.
+- **Access from further away.** Use wireless terminals, portable cells, or a Quantum Network Bridge to link distant networks.
+- **Spatial storage.** Move a whole build into a spatial cell and bring it back later.
+- **Certus Quartz and meteorites.** Find meteorites with the compass, collect inscriber presses, and speed up crystal growth with Growth Accelerators.
+
+
+**AE2 Horizon doesn't need IC2 or any other mod.** If you also install the Horizon port of IndustrialCraft 2 (`ic2_120`), your ME network can run its machines. Screenshots 2 and 3 show this setup:
+
+1. Place a Pattern Provider on top of a Macerator, and another on top of an Electric Furnace. Connect both providers to your ME network, and give both machines EU power.
+2. In a Pattern Encoding Terminal, make two processing patterns: 1 Iron Ore to 2 Crushed Iron Ore, and 1 Crushed Iron Ore to 1 Iron Ingot. Put each in the matching provider.
+3. Order Iron Ingots from a crafting terminal. The network sends in the ore, moves the Crushed Iron Ore to the furnace and collects the ingots.
+
+In our test, 32 Iron Ore became 64 Iron Ingots. The providers collected the results themselves, with no Import Bus. Each machine takes one batch at a time, so add more machines and providers for more speed.
+
+
+- Made for Horizon on Minecraft 26.4.1. In multiplayer, the server and every player need the mod.
+- Java AE2 add-ons don't work with this port, and there is no JEI, REI or EMI integration. You can fill patterns from the in-game guide instead.
+- Blocks touching a Molecular Assembler can look see-through behind its glass. This is only visual.
+- In Creative mode, crafting with a nearly worn-out Certus Quartz Cutting Knife can use it up.
+- If your computer is very busy while a world opens, Horizon may stop the mod. Restart the game and open the world again.
+- Back up your world before you update, and before moving builds with spatial storage.
+
+
+Applied Energistics 2 was created by AlgorithmX2, TeamAppliedEnergistics and the [AE2 contributors](https://github.com/AppliedEnergistics/Applied-Energistics-2/graphs/contributors). Please report problems with this port here, not to them.
+
+- **Code.** The original AE2 code is under LGPL 3.0. This Horizon port is licensed under LGPL-3.0-only.
+- **Textures and models:** © 2020 Ridanisaurus Rid, © 2013–2020 AlgorithmX2 et al., [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/).
+- **Guide text:** from AE2 (CC0 1.0), edited for Horizon.
+- **Simplified Chinese guide:** by [CFPA contributors](https://github.com/CFPAOrg/Minecraft-Mod-Language-Package), [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), edited for Horizon.
+"""
+authors = ["AlgorithmX2", "TeamAppliedEnergistics", "yu1745"]
+owners = ["yu1745"]
+owner_ids = [43715680]
+license = "LGPL-3.0-only AND CC-BY-NC-SA-3.0 AND CC-BY-NC-SA-4.0"
+source = "https://github.com/yu1745/ae2-horizon"
+icon = "icons/ae2_wasm.png"
+categories = ["storage", "technology"]
+tags = ["ae2", "applied-energistics", "me-network", "storage", "autocrafting", "automation", "channels", "spatial-storage", "ic2", "port"]
+screenshots = [
+  "screenshots/ae2_wasm/01-in-game-guide-autocrafting.png",
+  "screenshots/ae2_wasm/02-ic2-machines-automated-by-me-network.png",
+  "screenshots/ae2_wasm/03-processing-pattern-for-ic2-macerator.png",
+  "screenshots/ae2_wasm/04-me-network-overview.png",
+  "screenshots/ae2_wasm/05-in-game-guide-main-network-3d.png",
+  "screenshots/ae2_wasm/06-autocrafting-status.png",
+  "screenshots/ae2_wasm/07-crafting-cpu-and-molecular-assemblers.png",
+  "screenshots/ae2_wasm/08-certus-quartz-growth.jpg",
+]
+
+[[versions]]
+version = "0.1.0"
+published = "2027-01-01"
+game = "26.4.1"
+file = "ae2_wasm-0.1.0.hmod"
+sha256 = "effc6b5365b21b530b4d68155330ff25d0791f020aa442b0dcde920d38b9de9c"
+changelog = "First Registry release. Includes the bilingual interactive guidebook, ME networks and autocrafting, spatial storage and game settings."
