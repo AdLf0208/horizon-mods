@@ -1,0 +1,36 @@
+id = "extra_rustpipes"
+kind = "native-mod"
+name = "Extra RustPipes"
+summary = "Teleport, distribution, filter and redstone pipes for BuildRust, and a chunk loader."
+description = """
+# Extra RustPipes
+
+Based on [Additional Pipes](https://github.com/tcooc/AdditionalPipesBC) by Zeldo, DaStormBringer and tcooc.
+
+Pipes that add to BuildRust on the Horizon engine: item, liquid and power teleport pipes, the
+distribution, advanced wooden, advanced insertion and redstone pipes for BuildRust, and the Teleport Tether.
+"""
+authors = ["Jonathan Stoff (@JonathanLStoff)", "Rekkit Contributors"]
+owners = ["JonathanLStoff"]
+owner_ids = [94483749]
+license = "MMPL-1.0.1"
+source = "https://github.com/JonathanLStoff/extra_rustpipes"
+icon = "icons/extra_rustpipes.png"
+screenshots = ["screenshots/extra_rustpipes/01_overview_front.png", "screenshots/extra_rustpipes/02_overview_back.png", "screenshots/extra_rustpipes/03_blocks_section_1.png", "screenshots/extra_rustpipes/04_inventory_items_1.png"]
+key = "RWSnKDTLhdxmTapChKxH2f9JUbqpW+gJfH+QqrVcnVYq822xUpJB3G9Z"
+categories = ["technology"]
+tags = ["horizon"]
+
+[[versions]]
+version = "0.1.2"
+published = "2027-01-01"
+game = "26.4.1"
+file = "extra_rustpipes-0.1.2.hmod"
+sha256 = "847661420a0cc6be7afca865d58875bfcea0d368a2e42278dccda22af72f1c03"
+changelog = "Release 0.1.2 for Minecraft 26.4.1."
+signature = """
+untrusted comment: signature from minisign secret key
+RUSnKDTLhdxmTfnV5KG4nqTQYibWS2bjRNOGED7ZTQkCRFR0nrbDu/Z36yTBVm2ux5uY8X6tXcGtOvqoItgnw59KoQD659PMmQg=
+trusted comment: extra_rustpipes 0.1.2 extra_rustpipes-0.1.2.hmod
+lXbdsFUyWL5u8xSyFXfsntDIPbmyKql9iZEkZvGYgP+OlTxNZe0JN4w1p/DAXshXEVzfxn49pnI9FxKv/1SXBg==
+"""
