@@ -1,0 +1,46 @@
+id = "hub_jei"
+kind = "mod"
+name = "Progress: JEI"
+summary = "A client-only fork of JEI for Horizon with the recipes of Create's machines: search items, see recipes and uses, hide it with one button."
+description = """
+Part of **Progress**, the client mods of the Progress server.
+
+A fork of [Jei](https://playhorizon.dev/mods/jei_horizon) 0.5.0 by Dinorap4009 and Hark ([source](https://github.com/redere1234/jei-horizon), MIT), itself a port of [Just Enough Items](https://github.com/mezz/JustEnoughItems) by mezz. All credit for the mod goes to them; if you want the full mod with its server half, install Jei.
+
+Changes from Jei 0.5.0:
+- **client only**: each player installs it or not, and servers need nothing. Cheat mode therefore only works through `/give`, for operators;
+- recipes of the machines of [Create](https://playhorizon.dev/mods/create_rs) (15 `create:*` recipe types: pressing, mixing, compacting, crushing, milling, cutting, deploying, fan washing and haunting, filling, emptying, item application, sandpaper, mechanical crafting and sequenced assembly), with chances, fluids, heat and assembly steps, read from the installed mod at run time. Right click a machine for all its recipes;
+- a button with an eye beside the search field hides JEI and shows it again (also Ctrl+O);
+- texts for these in English and Ukrainian;
+- id and asset namespace `hub_jei` (the registry id `jei_horizon` belongs to the original).
+
+Don't install it together with `jei_horizon`.
+
+## Multiplayer warning
+An item and recipe viewer is a utility some servers may not allow: check a server's rules before you use it there. The mod doesn't hide itself from a server.
+
+## What it does and doesn't do
+- **Files:** its settings and bookmarks in the mod's own data.
+- **Network:** no connections of its own.
+- No telemetry, no downloads, nothing started.
+
+MIT, keeping mezz's and Dinorap4009 / Hark's copyright (`LICENSE`). The icon is JEI's logo by mezz.
+"""
+authors = ["mezz", "Dinorap4009", "Hark", "roman25565"]
+owners = ["roman25565"]
+owner_ids = [94702486]
+license = "MIT"
+source = "https://github.com/roman25565/hub-jei-horizon"
+icon = "icons/hub_jei.png"
+categories = ["utility"]
+tags = ["jei", "recipes", "create", "fork", "client", "progress"]
+
+[[versions]]
+version = "0.5.0-hub.6"
+published = "2027-01-01"
+game = "26.4.1"
+file = "hub_jei-0.5.0-hub.6.hmod"
+sha256 = "2c86071d64374806ac0588f1b1afbd83c9da4fb7af50dc3c6a75abe26bad3a41"
+changelog = """
+First release: Jei 0.5.0 as a client-only mod, with Create machine recipes and a hide/show button. The furnace flame and the scrollbar handle are drawn by the mod itself, not copied from the game. Built for Horizon Nightly 2026-12-24 (ee172b7, Minecraft 26.4.1).
+"""
