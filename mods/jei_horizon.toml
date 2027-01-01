@@ -12,22 +12,57 @@ Features
 • Move a recipe's ingredients into the crafting grid in one click, or drag them into slots
 • Cheat mode: left click for a stack, right click for one, middle click for a stack
 • Recipe pages for crafting, furnaces, stonecutter, smithing, fuel, composting, anvil, info and Item Tags
+• With Create installed, the recipes of its machines (press, mixer, crushing wheels, washing, sequenced assembly…)
+• Hide or show JEI with the eye button or Ctrl+O
 • 40+ languages
 
-Runs on Horizon Nightly 2026-12-31.
+Runs on Horizon Nightly 2027-01-01.
 
-Multiplayer: install it on both the client and the server. Cheat mode only gives items to operators (level 2, like /give) or players in creative; the server checks this and refuses in chat otherwise. Some servers may not allow item viewer mods, so check the server's rules.
+Multiplayer: it works on the client alone, on any server. There, cheat mode sends /give, so only operators get items and the server refuses in chat otherwise. When the server also has JEI for Horizon 0.5.5 or newer, the client uses it: the server checks cheat mode itself and gives items to operators (level 2, like /give) or players in creative, and refuses in chat otherwise. A server running JEI for Horizon 0.5.4 or older doesn't let 0.5.5 clients join, so update the server too. Some servers may not allow item viewer mods, so check the server's rules.
 
 The goal is full parity with the original JEI. If you find a bug, something missing, or anything that works differently, please report it in Issues on the repo.
 
-Original JEI by mezz (MIT)."""
-authors = ["mezz", "Dinorap4009", "Hark"]
+Original JEI by mezz (MIT): https://github.com/mezz/JustEnoughItems
+Create recipes, the hide button and the drawn furnace flame and scrollbar handle by roman25565 (hub_jei, MIT): https://github.com/roman25565/hub-jei-horizon"""
+authors = ["mezz", "Dinorap4009", "Hark", "roman25565"]
 owners = ["redere1234"]
 owner_ids = [50257986]
 license = "MIT"
 source = "https://github.com/redere1234/jei-horizon"
 icon = "icons/jei_horizon.png"
 categories = ["optimization", "library", "management"]
+
+[[versions]]
+version = "0.5.5"
+published = "2027-01-01"
+game = "26.4.1"
+file = "jei_horizon-0.5.5.hmod"
+sha256 = "17bae5d23b41f60b79e0f6c24abf9a521cdad502c93a32153c12c1ff4d72eabd"
+changelog = """
+Built for Horizon Nightly 2027-01-01 (0632bb9, Minecraft 26.4.1). Previously for b7fad5b.
+
+Works client-only: the mod is now side = "both_optional". With only the client it joins any server, with or without JEI, and the list, search, recipes, uses, bookmarks and recipe transfer work the same; cheat mode then uses /give, so only operators get items. When the server also has JEI for Horizon 0.5.5, the client detects it on joining and uses its server half (cheat mode checked by the server, operator level 2 or creative; items dropped into slots; the /jei commands). The config button's tooltip says which mode you are in.
+
+Servers must update: the protocol changed, so a 0.5.5 client can't join a server running JEI for Horizon 0.5.4 or older, and an older client can't join a 0.5.5 server. A server without JEI accepts 0.5.5 clients.
+
+Create: with Create installed, the recipes of its 15 machines (press, mixer, crushing wheels, washing, sequenced assembly…), read from the mod at run time, with chances, fluids and heat.
+
+An eye button hides or shows JEI (also Ctrl+O).
+
+The furnace flame and the scrollbar handle are drawn by the mod itself with plain fills, no longer taken from the game's sprites.
+
+Create recipes, the hide button and the drawn flame and scrollbar handle are ported from hub_jei by @roman25565 (MIT), credited in LICENSE and the README.
+
+The server half ignores unknown cheat action codes instead of treating them as "delete".
+
+New strings in English, Spanish and Ukrainian.
+
+Which file?
+jei_horizon-0.5.5.hmod → Horizon Nightly 2027-01-01 (0632bb9).
+
+If the mods menu says "Not loaded: built against another version", update Horizon to Nightly 2027-01-01.
+
+Found a bug, something missing, or something that works differently from the original JEI? Open an issue."""
 
 [[versions]]
 version = "0.5.4"
