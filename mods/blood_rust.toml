@@ -1,0 +1,44 @@
+id = "blood_rust"
+kind = "native-mod"
+name = "Blood Rust"
+summary = "Blood Magic on Horizon: altars, rituals, spells and the soul network."
+description = """
+# Blood Rust
+
+Altars, rituals, spells and the soul network for the Horizon engine.
+
+The code was written again in Rust from the original's source and behaviour, and the textures are new pictures. The village buildings are the original's, by WayofTime, under CC-BY-4.0.
+
+## Original mod
+- [Blood Magic](https://github.com/WayofTime/BloodMagic) by WayofTime, under [CC-BY-4.0](https://github.com/WayofTime/BloodMagic/blob/1.7.10/LICENSE).
+"""
+authors = ["Jonathan Stoff (@JonathanLStoff)", "Rekkit Contributors"]
+owners = ["JonathanLStoff"]
+owner_ids = [94483749]
+license = "CC-BY-4.0"
+source = "https://github.com/JonathanLStoff/blood_rust"
+icon = "icons/blood_rust.png"
+screenshots = ["screenshots/blood_rust/01_overview_front.png", "screenshots/blood_rust/02_overview_back.png", "screenshots/blood_rust/03_blocks_section_1.png", "screenshots/blood_rust/04_blocks_section_2.png", "screenshots/blood_rust/05_blocks_section_3.png", "screenshots/blood_rust/06_inventory_items_1.png", "screenshots/blood_rust/07_inventory_items_2.png", "screenshots/blood_rust/08_inventory_items_3.png"]
+key = "RWSnKDTLhdxmTapChKxH2f9JUbqpW+gJfH+QqrVcnVYq822xUpJB3G9Z"
+categories = ["magic"]
+tags = ["horizon"]
+
+[[versions]]
+version = "0.1.1"
+published = "2026-12-31"
+game = "26.4.1"
+file = "blood_rust-0.1.1.hmod"
+sha256 = "3be066be16be1ae910a1bb9e9e9a4bbac2cfd9d46141bce83c1dcf1281ef45ea"
+changelog = """
+- chore(submodules): graduate blood_rust to JonathanLStoff/blood_rust submodule
+- Ready Blood Rust, Compact SolRust and Oxidized Chests for Horizon; hold mods with copied parts
+- fix: resolve the conflict markers committed to main
+
+Pinned to Horizon `fbf1ec3bd1fa` / mixins `4b21053b` for Minecraft 26.4.1 (sha256 `3be066be16be1ae910a1bb9e9e9a4bbac2cfd9d46141bce83c1dcf1281ef45ea`).
+"""
+signature = """
+untrusted comment: signature from minisign secret key
+RUSnKDTLhdxmTQkrONWfCs39ZQv1qKADxt++r+5a5AcDgV4XT5YZ+FeIzCUn1GTb1AEygAbZmJn01BoxuFvE7EDfMjUR1auoIgs=
+trusted comment: blood_rust 0.1.1 blood_rust-0.1.1.hmod
+vqn83fGHq8wQTFkmqUKSR6ScmX3hWlsoTPB5UNNl3JiwdoDA3idxtBB4FtJvbf1RMuYKjeHH9nIN9Lb+mwxHBQ==
+"""
