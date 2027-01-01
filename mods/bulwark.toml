@@ -1,0 +1,47 @@
+id = "bulwark"
+kind = "mod"
+name = "Bulwark"
+summary = "Defences for a base under siege: spikes, barbed wire, barricades, sandbags, landmines, turrets, an electric fence, a searchlight and an alarm."
+description = '''
+Defences for a base under siege. They work with any monster, of the game or of other mods.
+
+- **Wooden stakes and iron spikes** on floors, walls and ceilings hurt and slow whoever walks in
+- **Barbed wire** does little harm but almost stops them
+- **Barricades**: four boards over a door or window. Monsters pull them off one by one, planks put them back
+- **Sandbags** stand explosions
+- **Landmines** that only a monster sets off, and that break no block
+- **Arrow turret** (16 blocks) and **gun turret** (28 blocks, needs energy)
+- **Electric fence** with its charger (needs energy)
+- **Searchlight** that shows monsters through walls and the dark, 32 blocks around (needs energy)
+- **Horde alarm**: a sound and a redstone signal while monsters are near
+- **Noise maker** that calls the monsters around to it: put a trap beside it
+
+A redstone signal turns off the turrets, fence, searchlight and noise maker. Golems, villagers and pets are spared; a data pack can add more to the tag `bulwark:spared`.
+
+**Good to know**
+
+What needs energy takes the common one of mods (FE). Bulwark has no generator: use one of another mod, such as Energized Power. Everything else works alone. Spikes, wire and a live fence hurt players too.
+
+It is sandboxed WebAssembly, not native code. In English and Portuguese.
+
+**State**
+
+For Minecraft 26.4.1, made with AI help (Claude). Played in single player, not yet with two players at once. The server and every player need the same version. Report problems on [GitHub](https://github.com/igoriv91/bulwark-horizon/issues).
+'''
+authors = ["igoriv91"]
+owners = ["igoriv91"]
+owner_ids = [82478789]
+license = "MIT"
+source = "https://github.com/igoriv91/bulwark-horizon"
+icon = "icons/bulwark.png"
+categories = ["game-mechanics", "technology"]
+tags = ["defence", "traps", "turrets", "zombies", "base"]
+screenshots = ["screenshots/bulwark/1.jpg", "screenshots/bulwark/2.jpg", "screenshots/bulwark/3.jpg", "screenshots/bulwark/4.jpg", "screenshots/bulwark/5.jpg"]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-31"
+game = "26.4.1"
+file = "bulwark-0.1.0.hmod"
+sha256 = "21a2c86065398a707a78590960c4f1ceb29b843e689eefea5635b2dcfaca5263"
+changelog = "First release, for Minecraft 26.4.1 (Nightly 2026-12-28, a397cae)."
