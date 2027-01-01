@@ -1,0 +1,89 @@
+id = "ore_detector_reborn"
+kind = "native-mod"
+name = "Ore Detector Reborn"
+summary = "Adds an ore detector that you attune to the ore you are looking for. Its parts come from Trial Chambers, and its liquid is brewed from ore dust."
+description = """
+Ore Detector Reborn adds a detector that you attune to an ore. You brew a liquid from the ore you are looking for, pour it in, and a right click on a wall counts what lies behind it. The tank takes several liquids at once.
+
+This is the Horizon edition, written in Rust. It is a native mod for both the client and the server.
+
+## How it works
+
+| Step | What you do |
+|---|---|
+| Raid | Breeze Rods, Shards, Crystals and Heavy Cores come from Trial Chambers |
+| Grind | Sneak and right click a Grindstone to crush an ingot into dust |
+| Brew | A Resonance Chamber turns that dust into bottled Attunement Liquid |
+| Attune | Pour a bottle into the detector |
+| Scan | Right click a wall |
+
+An advancement tree leads through every step.
+
+## Range
+
+The range depends on how many different liquids are loaded, not on how full the tank is.
+
+| Liquids loaded | Reach down | Sideways | Column |
+|---|---|---|---|
+| 1 | 24 | 18 | 3x3 |
+| 2 | 16 | 12 | 5x5 |
+| 3 or more | 8 | 6 | 7x7 |
+
+## X-Ray Goggles
+
+While you wear them, a scan draws the blocks it found for twelve seconds by default. They show only what the detector has already reported. Every look costs strain, which fades by itself. Too much of it causes Nausea, and the goggles stop drawing until it has settled.
+
+## Multiplayer
+
+The server does the scanning, so nothing is scanned or drawn on a server that does not have the mod installed. Check the rules of a server before you use it there: some do not allow mods that show ores.
+
+## Ores of other mods
+
+Zinc and uraninite can be ground, brewed and detected, and other mods' versions of the vanilla ores count as those ores.
+
+## Settings
+
+The twelve settings are in **Options > Mods > Ore Detector Reborn > Config**. One of them moves the goggles up or down on your skin. In multiplayer, the values of the server count.
+
+## Differences from the Java edition
+
+There is no guide book in this edition, and tin is not supported.
+
+## What was tested
+
+On Windows, in single player, on Minecraft 26.4.1: the detector, the goggles, brewing, the cauldron, the grinder, repairs, loot, recipes, the settings, and scanning with Create 0.1.9 and Vast Ores 0.4.1 installed. The ores of other mods were tested with stand-ins that use the same ids. Multiplayer servers, Linux and macOS have not been tested.
+
+## Credits
+
+Inspired by [Ore Detector](https://github.com/restonic4/OreDetector) by restonic4. The detector's two sounds are from that mod, and its texture is a recolor of the original, both used under the MIT License. The code of this edition was written from scratch."""
+authors = ["ChillPavz"]
+owners = ["ChillPavz"]
+owner_ids = [33653985]
+license = "All Rights Reserved"
+source = "https://github.com/ChillPavz/OreDetectorReborn/tree/horizon"
+icon = "icons/ore_detector_reborn.png"
+categories = [
+    "equipment",
+    "technology",
+    "adventure",
+]
+tags = [
+    "ores",
+    "mining",
+    "trial-chambers",
+    "detector",
+]
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "ore_detector_reborn-0.1.0.hmod"
+sha256 = "ccf68f13ac37b805cc491f4ac0b46b91729863314fda7f7c639700fe1e343136"
+changelog = """
+The first release for Horizon.
+
+- The Ore Detector, the X-Ray Goggles, the Resonance Chamber and the Resonance Cauldron.
+- Breeze items from Trial Chambers, repairs, and an advancement tree.
+- Twelve settings.
+- Zinc and uraninite of other Horizon mods, and other mods' versions of the vanilla ores."""
