@@ -16,6 +16,9 @@ Independent Rust mod for the Horizon engine adding player-only obsidian pressure
 ## Files & Multiplayer
 - Server + client mod (`side = "both"`); plate trigger logic runs where the host installs the mod.
 - No network access, no subprocesses, no file writes, and no `unsafe` code.
+
+## Original mod
+- [ObsidiPlates](https://www.curseforge.com/minecraft/mc-mods/obsidiplates) by Myrathi. Original credits: JadedCat, who asked for it.
 """
 authors = ["Taylor Gratzer (@Nickardson)", "Jonathan Stoff (@JonathanLStoff)", "Rekkit Contributors"]
 owners = ["JonathanLStoff"]
@@ -27,6 +30,20 @@ screenshots = ["screenshots/oxidized_pressure_plates/01_pressure_plates_showcase
 key = "RWSnKDTLhdxmTapChKxH2f9JUbqpW+gJfH+QqrVcnVYq822xUpJB3G9Z"
 categories = ["technology"]
 tags = ["port", "horizon", "rekkit"]
+
+[[versions]]
+version = "0.1.11"
+published = "2027-01-01"
+game = "26.4.1"
+file = "oxidized_pressure_plates-0.1.11.hmod"
+sha256 = "d0fb4c1cf9af9fa3ee6f1f5133d1aec4b745dbcd7ff2700a501aa7f6fa294a09"
+changelog = "Release 0.1.11 for Minecraft 26.4.1."
+signature = """
+untrusted comment: signature from minisign secret key
+RUSnKDTLhdxmTUlejK2KQWAd94Yjkb7DnY5hR3J23kOg/fsQLMhY0O0Tc3hWC4iWb8wKerNmpCwYU+rA+jSGg2lNWFxIH1iprwU=
+trusted comment: oxidized_pressure_plates 0.1.11 oxidized_pressure_plates-0.1.11.hmod
+Mh7W2K9WaQVNwQibE0Ts1p496zDAEdg4z2vcdrTl/52LWjK2wE5Md0i6Rcxl0Ghra2ZO6O1jSEn/Bz2OUPy5Dw==
+"""
 
 [[versions]]
 version = "0.1.10"
