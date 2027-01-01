@@ -1,0 +1,44 @@
+id = "rustybiomes_xl"
+kind = "native-mod"
+name = "RustyBiomes XL"
+summary = "28 Overworld biomes with their trees, plants, red rock, quicksand and a scarecrow."
+description = """
+# RustyBiomes XL
+
+New biomes for the Overworld, each with its own trees, plants and ground, plus the log turner and the scarecrow.
+
+## Original mod and licence
+- Original mod: [ExtrabiomesXL](https://github.com/ExtrabiomesXL/ExtrabiomesXL) by ScottKillen, MisterFiber and the ExtrabiomesXL Team, under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+- The scarecrow's model is by ScottKillen and MisterFiber, from ExtrabiomesXL, and stays under CC BY-SA 3.0. It was rewritten in Rust with the same boxes.
+- The rest of this mod: GNU General Public License, version 3.
+"""
+authors = ["Jonathan Stoff (@JonathanLStoff)", "ScottKillen and MisterFiber (ExtrabiomesXL)", "Rekkit Contributors"]
+owners = ["JonathanLStoff"]
+owner_ids = [94483749]
+license = "GPL-3.0-only"
+source = "https://github.com/JonathanLStoff/rustybiomes_xl"
+icon = "icons/rustybiomes_xl.png"
+screenshots = ["screenshots/rustybiomes_xl/01_overview_front.png", "screenshots/rustybiomes_xl/02_overview_back.png", "screenshots/rustybiomes_xl/03_blocks_section_1.png", "screenshots/rustybiomes_xl/04_blocks_section_2.png", "screenshots/rustybiomes_xl/05_inventory_items_1.png", "screenshots/rustybiomes_xl/06_inventory_items_2.png", "screenshots/rustybiomes_xl/07_inventory_items_3.png"]
+key = "RWSnKDTLhdxmTapChKxH2f9JUbqpW+gJfH+QqrVcnVYq822xUpJB3G9Z"
+categories = ["technology"]
+tags = ["horizon"]
+
+[[versions]]
+version = "0.1.1"
+published = "2026-12-31"
+game = "26.4.1"
+file = "rustybiomes_xl-0.1.1.hmod"
+sha256 = "7760c3f9105285c8c01ba01fd0d9e8f24d67b4af76bdfd8b83a222ffd14fa2e8"
+changelog = """
+- feat(assets): draw the last original-looking blocks, screens and effects
+- fix(registry): credit and link the original on every new and update PR
+- chore(submodules): graduate rustybiomes_xl to JonathanLStoff/rustybiomes_xl submodule
+
+Pinned to Horizon `fbf1ec3bd1fa` / mixins `4b21053b` for Minecraft 26.4.1 (sha256 `7760c3f9105285c8c01ba01fd0d9e8f24d67b4af76bdfd8b83a222ffd14fa2e8`).
+"""
+signature = """
+untrusted comment: signature from minisign secret key
+RUSnKDTLhdxmTQL7UPftTgnR/WYKcgVw/JljvHW8y/aSL8aTxq1lOYOo/2Mbd+2+jTCVDlXcygI6CQpSLzjLNuAhykOpLAQvgw0=
+trusted comment: rustybiomes_xl 0.1.1 rustybiomes_xl-0.1.1.hmod
+IO2WJBrcf31pGKs1D6ZLdXJ0bjgKT1RMwkCAesFdE9BnUHZBYk8j7XK7rhoQmMkXIwYVYxnNM3hzbPD4kZVpAA==
+"""
