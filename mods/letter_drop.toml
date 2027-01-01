@@ -3,10 +3,10 @@ kind = "mod"
 name = "Stand on the Letter"
 summary = "Every minute a letter is drawn: stand on a block that starts with it, or fall into the void. The ground comes back."
 description = """
-**Every minute, a letter.** Find a block that starts with it and stand on it before the time is up: then the ground disappears, and only the blocks that start with the letter stay.
+**Every minute, a letter.** Find a block that starts with it and stand on it before the time is up: then the ground disappears down to the void. On the right block, you are left on your little island.
 
 - **Always fair:** the letter is one of a block close to everybody, and it avoids the last three.
-- **Clear at a glance:** a countdown at the top, the block under your feet above your hotbar, green when it is right.
+- **Clear at a glance:** the letter in the middle of the screen, a countdown at the top, a note for each of the last seconds.
 - **Your world comes back:** seconds later the hole is filled, block by block as it was, even after a crash. Chests never move, animals stay, and the items you die with are kept where you stood.
 - **Alone or with friends:** any number of players, in every dimension.
 - **Nothing starts by itself:** click [Start the game] in the chat, or type `/letters start`. `/letters stop` ends it, `/letters now` draws at once.
@@ -14,7 +14,7 @@ description = """
 
 In English and French.
 
-**Multiplayer:** only the host needs the mod; everyone else can join without it. The name that counts is the one shown above your hotbar.
+**Multiplayer:** only the host needs the mod; everyone else can join without it. Names count in the language of the host's game.
 
 **Credit:** the idea comes from [Stand On The Letter !](https://modrinth.com/plugin/thlsEInX), a mod for Java Edition. This one is written from scratch for Horizon, is not affiliated with it and uses none of its code or art.
 
@@ -30,6 +30,18 @@ key = "RWQnIFtA7/srIncsnAajOFynZXh4zjq4YeCe/WPETz7FaDl6TzCVvf55"
 categories = ["minigame", "adventure"]
 tags = ["stand-on-the-letter", "letter", "challenge", "party", "multiplayer", "server-side"]
 screenshots = ["screenshots/letter_drop/safe.jpg", "screenshots/letter_drop/letter.jpg"]
+[[versions]]
+version = "1.0.2"
+published = "2027-01-01"
+game = "26.4.1"
+file = "letter_drop-1.0.2.hmod"
+sha256 = "dc34f96c82ee2209629c31a6b5c0d59c57fdb0901a8fc67fc68f879a18996914"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIhVvhaHfoIuW4zjP+6Zpu5p/paP6eaBgoRo7jtES0WShV+sN8F1qI6eqSWrvElBUP0oLnEufZg3jDU7l4RUFgQI=
+trusted comment: timestamp:1798812476	file:letter_drop-1.0.2.hmod	hashed
+wZGrH18pucxWvb92A72bFgDl9Srv2RZJk6XKU4HEjypiSkI+TvF6Y0webUIL5hu6CMwELEgvyFs+WNVLAZsLCQ=="""
+changelog = "A much bigger hole, which opens around you even when you are on the right block: only your block stays. The name of the block under your feet is no longer shown."
 
 [[versions]]
 version = "1.0.1"
@@ -56,4 +68,3 @@ RUQnIFtA7/srIvzpzxLPHpjtScAnF1RB8bTlQvTMfpDTevwpSiaFeUi1FKvqWE8TOPVoaqnO8j+KwnDL
 trusted comment: timestamp:1798639917	file:letter_drop-1.0.0.hmod	hashed
 3IvfMgCPgZ/T/BLEZlQD2RI1/lpEPVVQq9d27kcrYothy1lJUe7po3RKlXLVKjx6iDeqkB2zaX+dMH54gddGBw=="""
 changelog = "First version."
-
