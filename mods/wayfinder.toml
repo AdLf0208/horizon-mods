@@ -1,53 +1,56 @@
 id = "wayfinder"
 kind = "native-mod"
 name = "Wayfinder"
-summary = "Fast native minimap, radar and fullscreen world map with waypoints, cave layers and PNG export."
+summary = "Fast native corner map, entity radar and fullscreen world chart with pins, underground layers and PNG export."
 description = """
-Wayfinder gives you a fast, native minimap and a full-screen world map that fill themselves in as you explore — with waypoints, a live entity radar, cave layers and power-user tools, all in one Rust mod.
+Wayfinder gives you a fast, native corner map and a full-screen world chart that fill themselves in as you explore — with pins, a live entity radar, underground layers and a handful of power-user tools, all in one Rust mod.
 
-## Minimap & radar
-- Classic minimap with several frame styles, a compass, coordinates, biome, light level, game time and facing angles.
-- Hold **Z** to enlarge it; zoom, rotate, lock north, change opacity and shape (square or circular).
-- Live radar for hostile mobs, friendly mobs, players, dropped items and other entities, with 2D pixel-art mob icons or dot styles, name labels, height fading and optional 3D mob models.
-- Configurable position, size, offsets, colours, lighting and anti-aliasing.
+## Corner map & radar
+- Compact HUD map with beveled slate-steel or tinted rims, compass letters, coordinates, biome, light level, formatted world clock and look angles.
+- Hold **Z** to enlarge it; zoom, rotate, lock north, adjust opacity and switch between square and circular masks.
+- Live radar for hostile mobs, passive mobs, players, dropped items and other entities, with head icons or supersampled blips, name tags, smoothstep depth dimming and optional 3D previews.
+- Configurable anchor corner, size, offsets, colors, lighting and linear filtering.
 
-## Full-screen world map
-- Press **M** to open the world map; drag to pan, wheel to zoom, **Q/E** to rotate, **C** to centre on you and **R** to reset rotation.
-- Chunk grid, slime-chunk overlay with seed editor, light-level overlay, vanilla or texture-accurate block colours, and cave mode with automatic ceiling detection.
-- Separate stored layers for the Overworld, Nether, End and custom dimensions, plus live far-terrain preview for unexplored areas.
-- Hover any block to see its position and biome; right-click for waypoint and teleport actions, or double-click to place a waypoint.
+## Full-screen world chart
+- Press **M** to open the chart; drag to pan, scroll to zoom, **Ctrl+scroll** for stepped zoom, **Q/E** to rotate, **C** to focus on yourself and **R** to face north.
+- Chunk lines, slime-chunk overlay with seed editor, light highlight, texture-sampled or classic colors, and underground mode with automatic 5×5 roof detection.
+- Separate stored layers for the Overworld, Nether, End and custom dimensions (32-block underground strata), plus distant LOD previews for unexplored areas.
+- Hover any block to see its position and biome; right-click for pin and teleport actions.
 
-## Waypoints & sharing
-- Create, edit, delete and colour waypoints with names, initials, Y coordinate, yaw, visibility, 16-colour swatch picker and per-waypoint settings.
-- Waypoint sets with live search, temporary waypoints, deathpoints with optional old-deathpoint history, and in-world markers with edge arrows.
-- Share waypoints in chat with the `wayfinder-wp:` format (with confirmation prompts on receipt), and teleport to them with custom command templates.
-- Slide-out **WP** and **PL** drawers let you search and jump straight to waypoints or tracked players.
+## Pins & sharing
+- Create, edit, remove and tint pins with custom labels, glyphs, elevation toggle, heading, scope (Local/World) and mute controls.
+- Pin groups with filtering and sorting, ephemeral quick markers, grave markers (with 5-second grace period, 4-block reach cleanup and expired-grave history), and in-world markers with screen-edge pointers.
+- Share pins in chat using `wayfinder-wp2?` links (with confirmation prompts on receipt), and teleport with custom command templates.
+- Slide-out **WP** and **PL** drawers let you filter and jump straight to pins or nearby players.
 
-## Multiple maps & export
-- Keep several map instances per dimension with **Single**, **Manual** or **WorldSpawn** selection.
-- Rename, switch and delete maps, inspect the active dimension, and adjust the cave top Y without leaving the map screen.
-- Export the explored map area to a PNG under `screenshots/`, processed incrementally in the background so the game stays responsive.
+## Multiple charts & export
+- Keep multiple chart archives per dimension with **Unified**, **Confirmed** or **Spawn-linked** selection rules.
+- Rename, switch and remove charts, switch dimensions, and adjust the underground ceiling height without leaving the chart screen.
+- Export the explored area to a PNG under `screenshots/`, processed incrementally in the background.
 
 ## Controls
 | Input | Action |
 |---|---|
-| **Z** | Enlarge minimap |
-| **M** | Open / close the world map |
-| **U** | Waypoint browser and editor |
-| **B** | New waypoint at your position |
-| **N** | Quick temporary waypoint |
-| **Y** | Mod settings |
-| **I / O** | Minimap / map zoom in / out |
-| **H** | Show map controls |
-| **C** | Centre map on player |
-| **R** | Reset map rotation |
-| **Q / E** | Rotate map |
-| Right click | Map context menu |
+| **Z** | Enlarge corner map |
+| **M** | Open / close world chart |
+| **U** | Pin manager |
+| **B** | Drop pin at your position |
+| **N** | Quick ephemeral marker |
+| **Y** | Mod preferences |
+| **I / O** | Zoom in / out |
+| **H** | Toggle shortcut card |
+| **C** | Focus chart on player |
+| **R** | Face north |
+| **Q / E** | Rotate view |
+| Right click | Actions menu |
 
-## Compatibility, multiplayer & data
-- Client-side native source mod for **Horizon 26.4.1** (API 0.2), English and Polish interface.
-- **Multiplayer:** some features (such as the entity radar, cave layers and slime-chunk overlay) may be disallowed by certain multiplayer servers — please check server rules before enabling or using them online.
-- **Native source mod:** runs with your account permissions and is compiled locally by the launcher against the pinned Horizon SDK. Original Rust code and pixel art; no Minecraft or Mojang code or assets are included.
+## Compatibility & data
+- Client-side native mod for **Horizon 26.4.1** (API 0.2).
+- English and Polish interface.
+- Terrain regions (`.wfd` v4), pin archives (`pins/` JSON v2) and preferences are stored per world or server, per dimension and per chart under Wayfinder's own data folder.
+- Terrain tiles are cached in GPU region textures with LOD levels; region files load progressively and compress with LZ4.
+- **Multiplayer:** some features (such as the entity radar, underground layers and slime-chunk overlay) may be disallowed on certain multiplayer servers — check server rules before enabling or using them online.
+- **Native source mod:** runs with your account permissions and is compiled locally by the launcher against the pinned Horizon SDK. Original Rust code and pixel art; no Minecraft/Mojang code or assets are included.
 """
 authors = ["K1zzle"]
 owners = ["K1zzle"]
@@ -64,6 +67,19 @@ screenshots = [
   "screenshots/wayfinder/3-map-drawer.png",
   "screenshots/wayfinder/4-waypoint-editor.png",
 ]
+
+[[versions]]
+version = "0.1.1"
+published = "2027-01-01"
+game = "26.4.1"
+file = "wayfinder-0.1.1.hmod"
+sha256 = "c99d278fea03a1c4beea8f6a63eb479dc03ebe97d414e7a055357c0297f63ff2"
+signature = """
+untrusted comment: signature from rsign secret key
+RURiVhw7BB5PqJidz0ILKWDo0JdAs7YPOWvHyd599YPZQerKagNhwNSUkTPetS3JiMx2j6bkaQd9xaJ940ZqMdWQmXGZ0s/ZOQc=
+trusted comment: wayfinder 0.1.1
+k6/Eifnvlr0hJSloQMroyQc3v26fagcnXOU6MXNLX9ZdY6ouWwNWtbybjFTIxRB6nLHE7TYpFEEX8LyT5EdQCg=="""
+changelog = "Updated preferences schema, pin archive format (v2), chat sharing links (wayfinder-wp2?), 32-block underground strata with automatic 5x5 roof detection, smoothstep lighting/relief curves, timed intro transition, refreshed bevel frames, supersampled radar blips, grave crest icon, zone-based map UI layout, rewritten EN/PL localization and docs, and clippy cleanup. Pinned to Horizon a397cae (26.4.1) and portable across newer nightlies (verified with fits on 0632bb9)."
 
 [[versions]]
 version = "0.1.0"
