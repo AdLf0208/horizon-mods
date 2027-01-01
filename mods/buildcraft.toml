@@ -1,0 +1,44 @@
+id = "buildcraft"
+kind = "mod"
+name = "BuildCraft Horizon"
+summary = "BuildCraft for Horizon, with transport pipes, oil refining, quarries, builders, robots and an interactive in-game guidebook."
+description = """
+Find a natural oil spout, pump the oil into tanks and refine it into fuel. Use the fuel to power a quarry, or build a pipe network that sorts what the quarry digs up.
+
+BuildCraft Horizon is an unofficial WASM port of [BuildCraft Community Edition](https://github.com/BCCE-team/BuildCraft) for Horizon on Minecraft 26.4.1.
+
+The in-game Guide Book has 14 tutorials and 16 rotatable 3D scenes in English and Simplified Chinese. Use the book, hold **G** over a BuildCraft item or block, click the **?** button in a supported machine menu, or run `/bcguide`. The guide covers your first engines and pipes, oil processing, gates, blueprints and robots. The first screenshot shows one of its interactive scenes.
+
+- **Transport.** Route items, fluids and MJ through different pipes. Use filters, pipe wires and gates to control where things go and when machines run.
+- **Oil and power.** Find natural oil deposits, move crude with pumps and tanks, and use heat exchangers and distillers to turn it into engine fuel.
+- **Mining and construction.** Mark out areas for mining wells, quarries, fillers and builders. Use the architect table and blueprint library to save and reuse builds.
+- **Automation.** Make parts with lasers and assembly tables, or give docked robots jobs with boards and area plans.
+
+Install the mod on both the server and clients for multiplayer. This first release has some differences from the Java edition. Large pipe networks have shown slowdowns in testing, and several robot and processor features are partial. The current Horizon SDK skips six advancements that use custom triggers. Java-only add-ons and external recipe-browser integrations are unavailable. See the [source repository](https://github.com/yu1745/buildcraft-horizon) for the documented differences.
+
+BuildCraft and BuildCraft Community Edition are the work of their original contributors. The port, upstream BuildCraft assets and BCCE localizations use MPL-2.0. Selected [Forestry](https://github.com/thedarkcolour/ForestryMC) interface assets retain LGPL-3.0-only. See the [source and attribution notices](https://github.com/yu1745/buildcraft-horizon/blob/main/NOTICE.md).
+"""
+authors = ["BuildCraft contributors", "BuildCraft Community Edition contributors", "yu1745"]
+owners = ["yu1745"]
+owner_ids = [43715680]
+license = "MPL-2.0 AND LGPL-3.0-only"
+source = "https://github.com/yu1745/buildcraft-horizon"
+icon = "icons/buildcraft.png"
+categories = ["technology"]
+tags = ["buildcraft", "automation", "pipes", "oil", "quarry", "robots", "guidebook", "port"]
+screenshots = [
+  "screenshots/buildcraft/01-interactive-3d-guidebook.jpg",
+  "screenshots/buildcraft/02-natural-oil-spout.jpg",
+  "screenshots/buildcraft/03-pumping-and-refining-oil.jpg",
+  "screenshots/buildcraft/04-heat-exchangers-and-distillation.jpg",
+  "screenshots/buildcraft/05-quarry-frame-and-drill.jpg",
+  "screenshots/buildcraft/06-pipe-gate-configuration.jpg",
+]
+
+[[versions]]
+version = "0.1.0"
+published = "2027-01-01"
+game = "26.4.1"
+file = "buildcraft-0.1.0.hmod"
+sha256 = "62dc01b70b498efaf1fede44f3c32959b567aee54e0af4e4ef2cc5a12a2c4f64"
+changelog = "First Horizon release with pipes, oil refining, quarries, builders, robotics and the interactive bilingual Guide Book."
