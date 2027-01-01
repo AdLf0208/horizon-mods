@@ -1,13 +1,44 @@
 id = "first_person_3d_skin_layers"
 kind = "native-mod"
-name = "First-Person 3D Skin Layers"
-summary = "Extrudes the outer skin layer into 3D pixel slabs for all players and your first-person arm, sized to stay inside worn armor."
+name = "3D Skin Layers"
+summary = "Independent 3D skin layers: extrudes painted outer skin layers in third person and on your first-person arm."
 description = """
-An independent client mod that extrudes painted outer skin layer texels into 3D pixel slabs — for all player models in third person (other players, F5 view, and inventory preview) and for your arm in first person.
+An independent Horizon client mod that extrudes painted outer skin layer
+texels into 3D pixel slabs — for all player models in third person (other
+players, F5 view, and inventory preview) **and** for your arm in first
+person.
 
-Only painted texels (alpha > 8) emit slabs, so transparent gaps stay open. Slab walls anchor flush to the inner body surface and stay strictly inside helmets, chestplates, leggings, boots and worn heads across all depth settings, so the 3D layer never pokes through armor while uncovered areas keep their full 3D detail.
+## Features
 
-Settings live in Options → Skin Customization and in the mod's config page: a master 3D Skin Layers toggle (on by default), a 3D First-Person toggle, and slab depth of 0.5, 1.0 (default), 1.5 or 2.0 texels. Works with downloaded skins, offline launcher skins, vanilla default skins and resource-pack skins.
+- **Independent 3D skin layers**: handles outer-layer extrusion (hat,
+  jacket, sleeves, pants, and split-limb bend overlays) itself using
+  64×64 RGBA pixel alpha data, working across downloaded skins, offline
+  launcher skins, vanilla default skins, and resource-pack skins.
+- **Pixel-aware extrusion**: only painted texels (`alpha > 8`) emit 3D
+  slabs, keeping transparent gaps open and omitting hidden internal walls
+  between adjacent painted pixels.
+- **Armor-compatible sizing**: 3D slab walls anchor flush to the inner
+  body surface and stay strictly inside helmets, chestplates, leggings,
+  boots, and worn heads across all depth settings without clipping
+  through armor.
+- **First-person 3D arm sleeve**: extrudes your empty main hand and both
+  arms holding a map while preserving the vanilla arm pivot, pose, and
+  Skin Customization sleeve toggles.
+
+## Settings
+
+Two settings are added directly inside **Options → Skin Customization**:
+
+1. **3D Skin Layers** (`ON` by default) — turns 3D outer skin layers on
+   or off for all player models and previews.
+2. **3D First-Person** (`ON` by default) — shows 3D skin layers on your
+   arm in first person. Requires **3D Skin Layers** to be turned **ON**.
+
+The same two toggles plus configurable slab depth (`0.5`, `1.0`, `1.5`,
+`2.0` texels) are also available under **Options → Mods → 3D Skin Layers
+→ Config**.
+
+Source: https://github.com/Thijs226/first-person-3d-skin-layers
 """
 authors = ["Thijs226"]
 owners = ["Thijs226"]
@@ -15,7 +46,16 @@ owner_ids = [178910307]
 license = "LGPL-3.0-or-later"
 source = "https://github.com/Thijs226/first-person-3d-skin-layers"
 icon = "icons/first_person_3d_skin_layers.png"
-categories = ["decoration", "utility"]
+categories = ["utility"]
+tags = ["skin", "3d", "first-person", "cosmetic"]
+
+[[versions]]
+version = "0.2.2"
+published = "2027-01-01"
+game = "26.4.1"
+file = "first_person_3d_skin_layers-0.2.2.hmod"
+sha256 = "3a228d8af6fa2733c2d9a228d741610095bc410b2c4571f3480f165450167546"
+changelog = "Updated pin to Nightly 0632bb9 (2027-01-01). Independent 3D skin layers for third person and first-person arm, with toggles in Skin Customization."
 
 [[versions]]
 version = "0.2.1"
