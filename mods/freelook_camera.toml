@@ -1,0 +1,34 @@
+id = "freelook_camera"
+kind = "mod"
+name = "Freelook"
+summary = "Hold a key to look around your character without turning it."
+description = """
+Hold **Left Alt** and move the mouse to look around your character. You keep facing, walking and aiming where you were. Let go and your old view is back.
+
+- Look from behind, from the front or in first person.
+- Flip the vertical or horizontal mouse direction.
+- Turn on **Tap to Lock** to keep freelook on with a short tap.
+- The camera glides as it moves, and moves in when a wall is behind it.
+
+Change the key and settings in **Options > Mods > Freelook > Config**.
+
+**Multiplayer:** some servers don't allow freelook, and it may trigger an anticheat. Check the server's rules before you use it. The mod does nothing until you press its key.
+
+Built for Horizon Nightly 2026-12-31 (`b7fad5b`). Not tested on multiplayer servers.
+"""
+authors = ["Emmerich Browne", "Claude 5.6"]
+owners = ["emmerichdev"]
+owner_ids = [206269382]
+license = "MIT"
+source = "https://github.com/emmerichdev/horizon-freelook/tree/v0.2.1"
+icon = "icons/freelook_camera.png"
+categories = ["utility"]
+tags = ["freelook", "camera", "perspective", "third-person"]
+
+[[versions]]
+version = "0.2.1"
+published = "2027-01-01"
+game = "26.4.1"
+file = "freelook_camera.hmod"
+sha256 = "8106fb850ad29afdb788943f3ccf1d61582800f76f05aa47531deded5a60aa0c"
+changelog = "First listed release."
