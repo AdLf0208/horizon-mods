@@ -40,6 +40,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.79"
+published = "2027-01-02"
+game = "26.4.1"
+file = "actuallyadditions.hmod"
+sha256 = "4d29d2aa0345c86957346f4c10df1aa686f17a44e4ec9581a04939460b4d2b55"
+changelog = """**0.2.79 — the Bio Reactor.** The next live machine of the jar's generation list ships: a horizontal-facing block entity with eight slots and a 200,000 FE buffer (nothing in, 800 FE a call out), `ISharingEnergyProvider` (a sixth of its buffer to all six neighbours every tick, capped by the 800 FE extract a call) and comparator `floor(FE / 200000 * 15)`. While `burnTime <= 0`, unpowered and below the cap, it takes one item from each occupied slot holding a distinct organic fuel type (`Food` component, or a block item of a bonemealable block such as a crop or sapling), sets `producePerTick = (amount * 2)^2` and `maxBurnTime = 200 - (int) 1.8^amount` (1 type: 4 FE/t for 199 ticks; 3 distinct: 36 FE/t for 195 ticks), then burns down adding `producePerTick` FE (the ignition tick sets the burn without producing; a redstone signal only gates refuelling). In game: rig A (bread, carrot, apple; 2 each, loaded beside a redstone block then freed) read `produce 36/t`, `burning B/195` with each stack shrunk by one, held `36 * (195 - burn)` FE at every read with the window delta `36 * (t2 - t1)` (864 -> 2,304 FE in 40 ticks), burned two charges to 14,040 FE and drove a wired comparator to power 1; rig B (one bread) read `produce 4/t`, `burning B/199` and burned to 796 FE; rig C (a redstone block beside the loaded reactor) froze at 0 FE with the three foods standing and resumed (36/t, foods consumed) once removed; rig D's stone click was refused and a seeded stone and stick stayed with 0 FE and `burning 0/0`; rig E (three foods + a Crusher above) ended with the reactor at 0 FE and the Crusher holding the whole 7,020 FE (36 x 195, energy conserved). Its own craft (`EIE/ESE/EIE`: six Empowered Enori Crystals, two Iron Casings and one `#minecraft:saplings`) crafts in a vanilla table. Hosted green run 53252648753 (GitHub ubuntu-24.04, focused SELFTEST=bio-reactor): 321 tests, fmt/clippy EXIT:0, package built twice byte-identical 867,749 B sha256 `4d29d2aa0345c86957346f4c10df1aa686f17a44e4ec9581a04939460b4d2b55`, CHECK/FITS EXIT:0 (0632bb9 made for, game 26.4.1), default e2e 78 phases PASS EXIT:0, inverted SELFTEST=bio-reactor EXIT:1, SHOT_GATE=PASS with 30 frames read-open against the parsed assertions, sha256 hashes and verdict recorded in `shots-53252648753/VISUAL-VERDICT.txt`, PNGs deleted; official texture_review: No matching Minecraft textures found."""
+
+[[versions]]
 version = "0.2.78"
 published = "2027-01-02"
 game = "26.4.1"
