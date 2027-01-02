@@ -1,0 +1,49 @@
+id = "emojiful_port"
+kind = "native-mod"
+name = "Emojiful Port"
+summary = "Emoji codes in chat from asset packs and Twemoji."
+description = """Exact 1:1 Rust translation of [Emojiful](https://github.com/InnovativeOnlineIndustries/Emojiful)
+(upstream Java, MIT (c) 2022 Innovative Online Industries). Carries the upstream license and
+credit. Port by sparticle.
+
+Emoji resource packs, Twemoji and custom emoji sources load through the original pipeline: the
+8 vanilla categories first, then custom packs from emojiful-assets, then Twemoji from
+iamcal/emoji-data with the :swear: alias and text emoticons, all indexed into the original's
+9-slot selection rows. The emoji registry, regex matching, profanity filter and datapack-emoji
+flow are ported whole; the nine config toggles register as settings with the upstream lang
+labels and defaults, and the replacement string stays in config/emojiful.json.
+
+At startup the client downloads custom emoji lists from InnovativeOnlineIndustries/emojiful-assets
+and Twemoji metadata from iamcal/emoji-data by default. Enabling the profanity filter also
+downloads the word list from RobertJGabriel/Google-profanity-words. All requests use HTTPS
+via raw.githubusercontent.com.
+
+The font-renderer swap, emoji quad rendering, texture/GIF upload and the chat-screen
+autocomplete, selector and keybinds are the tracked seams: the pinned mod API (api 0.2) has no
+font, dynamic-texture or chat-GUI hook yet, so installing the package leaves chat unchanged
+until one lands; the scan and registry logic ships tested behind those seams.
+
+Listed under a fresh id: the upstream `emojiful` id is a live registry entry owned by another
+publisher (their 0.4.0 record stands), so this port lists under `emojiful_port`; the package
+id carries it so the mod's settings scope to the installed package.
+
+Source-only .hmod built for Horizon 26.4.1 (SDK 66610a21).
+
+Licence: MIT (upstream text). Source: https://github.com/Sparticle62ops/horizon-emojiful
+"""
+authors = ["InnovativeOnlineIndustries", "sparticle"]
+owners = ["Sparticle62ops"]
+owner_ids = [209812745]
+license = "MIT"
+source = "https://github.com/Sparticle62ops/horizon-emojiful"
+icon = "icons/emojiful_port.png"
+categories = ["utility"]
+tags = ["chat", "emoji", "port", "horizon"]
+
+[[versions]]
+version = "1.0.1"
+published = "2026-11-21"
+game = "26.4.1"
+file = "emojiful_port.hmod"
+sha256 = "2731394ec09c5dd35c313d120d474695143d11ffe2e7df4b2d7bed33ed2db3a5"
+changelog = "Full 1:1 mod-API rebuild of the port; fresh id (the upstream emojiful id is a live entry owned by another publisher)."
