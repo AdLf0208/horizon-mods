@@ -1,0 +1,26 @@
+id = "nicer_skies"
+kind = "native-mod"
+name = "Nicer Skies"
+summary = "A port of Nicer Skies with settings for twinkling stars and nebulae. Sky rendering is pending."
+description = """A Horizon port of [Nicer Skies](https://github.com/ZtereoHYPE/nicer-skies) by ZtereoHYPE (LGPL-3.0-only), translated to Rust by sparticle.
+
+Version 1.5.2 registers the star and nebula settings. The sky renderer is not connected to Horizon in this build, so changing these settings has no visible effect.
+
+Licence: LGPL-3.0-only. Source: https://github.com/Sparticle62ops/horizon-nicer-skies
+"""
+authors = ["ZtereoHYPE", "sparticle"]
+owners = ["Sparticle62ops"]
+owner_ids = [209812745]
+license = "LGPL-3.0-only"
+source = "https://github.com/Sparticle62ops/horizon-nicer-skies"
+icon = "icons/nicer_skies.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+[[versions]]
+version = "1.5.2"
+published = "2026-11-19"
+game = "26.4.1"
+file = "nicer_skies.hmod"
+sha256 = "918264c82c63b2caf8ebc2c252b559e10b0a836f07d4b9fcc78fe2ed6604e012"
+changelog = "Rebuilt for Horizon 26.4.1 (66610a21, mixins 4b21053b)."
