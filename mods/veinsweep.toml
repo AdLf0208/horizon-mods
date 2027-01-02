@@ -36,6 +36,14 @@ categories = ["game-mechanics", "utility"]
 tags = ["vein-mining", "chain-mining", "mining", "blacklist"]
 
 [[versions]]
+version = "0.6.12"
+published = "2027-01-02"
+game = "26.4.1"
+file = "veinsweep-0.6.12.hmod"
+sha256 = "81ca359d3ac4a28bf037e63b2c4ccdbdaa7505152cb2f3b124a094a8ff7e50d2"
+changelog = "构建固定更新为 Nightly 2027-01-01（0632bb9）；Horizon Mixins 4b21053 与游戏版本 26.4.1 未变，功能与设置不变。已在新构建上重新编译（native-0632bb9-e876304fd814），并在生存模式实测按住触发键连锁、松开只破一块、矿脉整条带走、普通方块上限 32、黑名单拦截。\n\nRepinned to Nightly 2027-01-01 (0632bb9); Horizon Mixins 4b21053 and game 26.4.1 are unchanged. Behaviour and settings are identical. Recompiled (native-0632bb9-e876304fd814) and re-verified in survival: chain on trigger hold, single break without it, whole-vein mining, the 32-block cap for ordinary blocks, and blacklist blocking."
+
+[[versions]]
 version = "0.6.11"
 published = "2027-01-01"
 game = "26.4.1"
