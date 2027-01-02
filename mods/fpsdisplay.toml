@@ -1,0 +1,62 @@
+id = "fpsdisplay"
+kind = "native-mod"
+name = "fpsdisplay"
+summary = "A Horizon port of fpsdisplaymod."
+description = """A 1:1 Rust port of [FPS-Display](https://github.com/Grayray75/FPS-Display) by Grayray75 (LGPL-3.0-only):
+an FPS readout that shows the current frames per second, and with advanced
+stats the minimum, average and maximum of the last seven seconds, at your
+chosen corner, size, colour and alpha. The package is the .hmod source: a
+native mod built against the pinned Horizon SDK (api 0.2, game 26.4.1).
+
+## Behavior (the original's, kept)
+
+- The readout draws the current fps, plain or with the advanced stats line.
+- The position, text colour, opacity, shadow and the advanced toggle are the
+  original's config fields, held as settings on Horizon's Options > Mods
+  page instead of the original's config screen.
+- The readout hides with the HUD (the hud mode read).
+
+## Wiring
+
+- register: the original's config fields registered as settings, same
+  defaults, labels in assets/fpsdisplay/lang/.
+- register_gui_layers + gui_layer_draw: the readout's own HUD layer above
+  all others, drawn once a frame.
+- The samples come from the frame interval the draw call measures between
+  two of its own calls; the history is the original's FIFO cap at 420.
+
+## Horizon seams
+
+- No client fps read in the mod API, so the readout measures its own frame
+  interval instead.
+- The text draw takes no scale, so the original's text-size setting reads
+  but does not scale the glyphs yet.
+- The original's keybind (toggle or push-to-show) has no keybinding
+  registration API yet; the keybind_mode setting is on file and the key
+  half of the behaviour waits on the API.
+- The original skips drawing while the debug overlay (F3) is visible; the
+  API answers the hud mode only, so that one check waits too.
+
+The asks are tracked on horizon-rust/horizon as issue #18692 and each one
+upgrades the port back to full parity when patched.
+
+**Multiplayer:** Some servers may disallow this utility or flag it with anticheat. Check the server rules before using it.
+
+Licence: LGPL-3.0-only. Source: https://github.com/Sparticle62ops/horizon-fpsdisplay
+"""
+authors = ["Grayray75", "sparticle"]
+owners = ["Sparticle62ops"]
+owner_ids = [209812745]
+license = "LGPL-3.0-only"
+source = "https://github.com/Sparticle62ops/horizon-fpsdisplay"
+icon = "icons/fpsdisplay.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+[[versions]]
+version = "5.2.0"
+published = "2026-11-19"
+game = "26.4.1"
+file = "fpsdisplay.hmod"
+sha256 = "ab76645d6cfb27160603755402d02547e70a4f6e231c6538ba740a610f9c2b92"
+changelog = "Rebuilt on Horizon 66610a21 with a settings page, HUD layer and frame-interval FPS sampling."
