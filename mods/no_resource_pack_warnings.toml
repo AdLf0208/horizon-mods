@@ -1,0 +1,26 @@
+id = "no_resource_pack_warnings"
+kind = "native-mod"
+name = "no_resource_pack_warnings"
+summary = "A Horizon port of No Resource Pack Warnings."
+description = """A Horizon port of [No Resource Pack Warnings](https://github.com/SpaceWalkerRS/no-resource-pack-warnings) by Space Walker (MIT). The original removes compatibility warnings when selecting and loading resource packs.
+
+**Version 1.0.0 on Horizon 26.4.1:** The package includes the two compatibility helpers, but its manifest does not enable them. Resource pack warnings still appear.
+
+Licence: MIT. Source: https://github.com/Sparticle62ops/horizon-no-resource-pack-warnings
+"""
+authors = ["SpaceWalkerRS", "sparticle"]
+owners = ["Sparticle62ops"]
+owner_ids = [209812745]
+license = "MIT"
+source = "https://github.com/Sparticle62ops/horizon-no-resource-pack-warnings"
+icon = "icons/no_resource_pack_warnings.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-11-19"
+game = "26.4.1"
+file = "no_resource_pack_warnings.hmod"
+sha256 = "0467d5913e37126401771136e99b56231bda64453f080b2703a19cd614a751ce"
+changelog = "Rebuilt for Horizon 26.4.1 (66610a21). The compatibility redirects are inactive in this build."
