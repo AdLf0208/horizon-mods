@@ -1,0 +1,28 @@
+id = "better_mount_hud"
+kind = "native-mod"
+name = "better_mount_hud"
+summary = "A Horizon port of Better Mount HUD."
+description = """A Horizon port of [Better Mount HUD](https://github.com/Lortseam/better-mount-hud) by Lortseam (GPL-3.0-or-later). The original changes the position of mount health and keeps food and experience information visible while riding.
+
+Version 1.0.0 includes the five HUD handlers but does not connect them to the game. The riding HUD remains unchanged in this build.
+
+Some servers may disallow these features or flag them with anticheat. Check server rules before playing.
+
+Licence: GPL-3.0-or-later. Source: https://github.com/Sparticle62ops/horizon-better-mount-hud
+"""
+authors = ["Lortseam", "sparticle"]
+owners = ["Sparticle62ops"]
+owner_ids = [209812745]
+license = "GPL-3.0-or-later"
+source = "https://github.com/Sparticle62ops/horizon-better-mount-hud"
+icon = "icons/better_mount_hud.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-11-19"
+game = "26.4.1"
+file = "better_mount_hud.hmod"
+sha256 = "3c807887a261c6ab94319b3c5ad947e9efabbf8a34022b22842771067f519ca5"
+changelog = "Rebuilt for Horizon 26.4.1 (66610a21, mixins 4b21053b)."
