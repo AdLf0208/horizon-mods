@@ -1,0 +1,26 @@
+id = "blur_plus"
+kind = "native-mod"
+name = "Blur+"
+summary = "A port of Motschen's Blur with configurable gradients and transitions. Only the settings are active in this version."
+description = """A Horizon port of [Blur](https://github.com/Motschen/Blur) by Motschen (MIT, © 2017 tterrag).
+
+Version 1.0.0 registers menu blur settings including gradient colors, fade times and easing curves. The screen blur itself is not connected to the renderer in this build.
+
+Licence: MIT. Source: https://github.com/Sparticle62ops/horizon-blur-plus
+"""
+authors = ["Motschen", "sparticle"]
+owners = ["Sparticle62ops"]
+owner_ids = [209812745]
+license = "MIT"
+source = "https://github.com/Sparticle62ops/horizon-blur-plus"
+icon = "icons/blur_plus.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-11-19"
+game = "26.4.1"
+file = "blur_plus.hmod"
+sha256 = "ef29d090ad9580cabca2d4075dadd72c7e4767d60352ac9b498e8d9460183bca"
+changelog = "Rebuilt for Horizon 26.4.1 (66610a21, mixins 4b21053b). Restored the upstream MIT notice."
