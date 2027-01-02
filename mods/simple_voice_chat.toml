@@ -1,0 +1,30 @@
+id = "simple_voice_chat"
+kind = "native-mod"
+name = "simple_voice_chat"
+summary = "An unofficial, independent Simple Voice Chat client for Horizon."
+description = """An unofficial, independent client for [Simple Voice Chat](https://modrinth.com/mod/simple-voice-chat) by Max Henkel. This project is unaffiliated with Max Henkel and includes no code or assets from the Java mod.
+
+Version 1.1.0 includes voice protocol, UDP session, microphone, playback and push-to-talk code. It registers no game callbacks, so voice chat and commands are inactive in this build. The package does not bundle libopus.
+
+The protocol module derives from [voicechat-server](https://github.com/horizon-rust/horizon-mods/tree/main/native/voicechat-server) by Ludovic Marie and the Horizon contributors. The package includes their MIT notice.
+
+Some servers may disallow these features or flag them with anticheat. Check server rules before playing.
+
+Licence: MIT. Source: https://github.com/Sparticle62ops/horizon-simple-voice-chat
+"""
+authors = ["sparticle"]
+owners = ["sparticle62ops"]
+owner_ids = [209812745]
+license = "MIT"
+source = "https://github.com/Sparticle62ops/horizon-simple-voice-chat"
+icon = "icons/simple_voice_chat.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+[[versions]]
+version = "1.1.0"
+published = "2026-11-21"
+game = "26.4.1"
+file = "simple_voice_chat.hmod"
+sha256 = "25fd0acd84dc112319a91a624178f12756a7eace479d87f7b1811603c82af230"
+changelog = "Rebuilt for Horizon 26.4.1 (66610a21, mixins 4b21053b)."
