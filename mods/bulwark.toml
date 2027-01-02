@@ -7,7 +7,7 @@ Defences for a base under siege. They work with any monster, of the game or of o
 
 - **Wooden stakes and iron spikes** on floors, walls and ceilings hurt and slow whoever walks in
 - **Barbed wire** does little harm but almost stops them
-- **Barricades**: four boards over a door or window. Monsters pull them off one by one, planks put them back
+- **Barricades**: four boards over a door or window. Monsters pull them off one by one, one plank puts them all back
 - **Sandbags** stand explosions
 - **Landmines** that only a monster sets off, and that break no block
 - **Arrow turret** (16 blocks) and **gun turret** (28 blocks, needs energy)
@@ -37,6 +37,14 @@ icon = "icons/bulwark.png"
 categories = ["game-mechanics", "technology"]
 tags = ["defence", "traps", "turrets", "zombies", "base"]
 screenshots = ["screenshots/bulwark/1.jpg", "screenshots/bulwark/2.jpg", "screenshots/bulwark/3.jpg", "screenshots/bulwark/4.jpg", "screenshots/bulwark/5.jpg"]
+
+[[versions]]
+version = "0.1.1"
+published = "2027-01-02"
+game = "26.4.1"
+file = "bulwark-0.1.1.hmod"
+sha256 = "6d263e084aefa09a49e8af282591e1f8b66b4236c9db871ac1c6d1ce8ba62646"
+changelog = "Blocks of this mod drop themselves when broken: before, they gave nothing. The barricade recipe gives 16 instead of 3, and one plank puts back all its boards."
 
 [[versions]]
 version = "0.1.0"
