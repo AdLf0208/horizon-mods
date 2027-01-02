@@ -1,0 +1,28 @@
+id = "better_f1_reborn"
+kind = "native-mod"
+name = "Better F1 Reborn"
+summary = "A Horizon port of Better F1 Reborn."
+description = """A Horizon port of [Better F1 Reborn](https://github.com/MovTery/Better-F1-Reborn) by MovTery (MIT, © 2024 MovTery).
+
+The original cycles between showing everything, hiding the HUD and hiding both the HUD and hand. Version 1.0.0 initializes the three states but does not connect them to the F1 key or hand rendering.
+
+Some servers may disallow these features or flag them with anticheat. Check server rules before playing.
+
+Licence: MIT. Source: https://github.com/Sparticle62ops/horizon-better-f1-reborn
+"""
+authors = ["MovTery", "sparticle"]
+owners = ["Sparticle62ops"]
+owner_ids = [209812745]
+license = "MIT"
+source = "https://github.com/Sparticle62ops/horizon-better-f1-reborn"
+icon = "icons/better_f1_reborn.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-11-19"
+game = "26.4.1"
+file = "better_f1_reborn.hmod"
+sha256 = "617a9ec9b7b4cd7f59c9109df900b1edfad6e2cf1d34a0f5e6c9466767c9c6b0"
+changelog = "Rebuilt for Horizon 26.4.1 (66610a21, mixins 4b21053b)."
