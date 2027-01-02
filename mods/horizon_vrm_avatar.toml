@@ -1,0 +1,46 @@
+id = "horizon_vrm_avatar"
+kind = "native-mod"
+name = "Horizon VRM Avatar"
+summary = "Replace your third-person player model with VRM 0.x/1.0 3D anime avatars, MToon cel-shading, 120 Hz SpringBone physics, and in-game GUI."
+description = """
+**Horizon VRM Avatar** is a standalone client-side native mod that replaces your local third-person player model with GPU-skinned **VRM 0.x / 1.0 (`.vrm` / `.glb`)** 3D anime avatars.
+
+## Key Features
+- **MToon NPR Cel-Shading Pipeline**: Syncs with Horizon world lighting (sun/moon, sunrise/sunset, torch light, night vision, fog, underwater tint) with warm subsurface scattering, Kajiya-Kay hair highlights, bangs-to-face screen-space cast shadows, depth-based rim lighting, FOV-compensated toon outlines, dual-foot contact shadows, 2-pass bloom, and automatic SDR/HDR ACES Filmic tone mapping (compatible with HDR shader packs).
+- **120 Hz SpringBone Physics**: Fixed-timestep Verlet hair and cloth physics with centrifugal turning inertia, velocity airflow and wind fields, automatic full-body anti-clipping colliders, VRM 1.0 `Plane` colliders, VRM 1.0 `VRMC_node_constraint` (`rotation`/`roll`/`aim`), and incomplete skirt sibling-bone auto-repair.
+- **Expressive Procedural & `.vrma` Animations**: Analytic 2-bone leg IK with distance-calibrated directional locomotion, upper-body layered attack/mining blending, 30-finger hand gestures, eye tracking with micro-saccades, autonomous facial expressions, and 3-tier fallback (**Pack `.vrma` → Global `.vrma` → Procedural**).
+- **Deep Minecraft Gameplay Integration**: Third-person vanilla 3D held items attached directly to VRM hand bones (`/vrm items`), bow/crossbow drawing, shield blocking, eating/drinking, spyglass, trident charging, and bed-aligned sleeping poses.
+- **Zero-Friction In-Game GUI & 4 Languages**: Press **`Y`** to open the paginated Avatar Menu (with embedded VRM thumbnail extraction, scale controls, and folder shortcuts), hold **`V`** for the Expression & Emote Radial Wheel, and drag-and-drop `.vrm`, `.glb`, `.vrma`, or avatar pack folders directly into the game window. Includes built-in **English, 繁體中文, 简体中文, and 日本語** UI localization (`/vrm lang`).
+
+## Usage & Commands
+- Press **`F5`** for third-person view, **`Y`** for the Avatar Menu, and hold **`V`** for the Expression/Emote Radial Wheel.
+- Commands: `/vrm info`, `/vrm list`, `/vrm load <name|builtin>`, `/vrm scale <value|auto>`, `/vrm items`, `/vrm lang [en|zh_tw|zh_cn|ja|auto]`, `/vrm expr`, `/vrm anim`.
+- Local asset folders: `%APPDATA%/Horizon/vrm-avatars/` (avatars/packs) and `%APPDATA%/Horizon/vrm-animations/` (global `.vrma` clips).
+
+## Native Mod & Privacy Notice
+- **Client-side cosmetic only** (local player third-person view); does not alter gameplay mechanics or server state.
+- **Native source mod**: Built locally by Horizon Launcher against the exact pinned Horizon build (`nightly-2026-12-28-a397cae`) with your confirmation. Runs with your account's permissions.
+- **Zero background network access or telemetry**: The mod never phones home. Explicit UI buttons open your local avatar/animation folders or the author's optional support link (`https://ko-fi.com/vtlinneverdiemax`) in your system browser only when clicked.
+- No Minecraft or Mojang assets are included. The icon and showcase screenshots feature VRoid Studio's CC0-1.0 sample model **Vita** rendered in-game. Licensed under **All Rights Reserved** (Source-Available: free for personal use and unmodified inclusion in free public modpacks).
+"""
+authors = ["yeti"]
+owners = ["vtlinneverdie-max"]
+owner_ids = [284268053]
+license = "LicenseRef-All-Rights-Reserved"
+source = "https://github.com/vtlinneverdie-max/horizon-vrm-avatar"
+icon = "icons/horizon_vrm_avatar.png"
+categories = ["decoration", "social"]
+tags = ["vrm", "avatar", "anime", "3d-model", "mtoon", "physics", "springbone", "cosmetic", "client-side"]
+screenshots = [
+  "screenshots/horizon_vrm_avatar/showcase-rendering.png",
+  "screenshots/horizon_vrm_avatar/showcase-ui.png",
+  "screenshots/horizon_vrm_avatar/showcase-gameplay.png",
+]
+
+[[versions]]
+version = "0.1.0"
+published = "2027-01-02"
+game = "26.4.1"
+file = "horizon_vrm_avatar-0.1.0.hmod"
+sha256 = "38c97113b0bffaed081673be748e3defdaae895b18b36e5ec6dbd4ab7f65fe51"
+changelog = "Initial release pinned to Horizon Nightly 2026-12-28 (a397cae) and Mixins 4b21053: VRM 0.x/1.0 GPU-skinned third-person avatars, MToon NPR cel-shading (SDR & HDR shader-pack compatible), 120 Hz SpringBone physics, procedural + .vrma animations, third-person 3D held items, Y Avatar Menu, hold-V Expression/Emote Radial Wheel, drag-and-drop import, and 4-language UI (EN / 繁中 / 简中 / 日本語)."
