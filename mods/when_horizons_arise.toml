@@ -1,0 +1,42 @@
+id = "when_horizons_arise"
+kind = "mod"
+name = "When Horizons Arise (When Dungeons Arise loader)"
+summary = "Loads the original When Dungeons Arise 2.1.71 jar in Horizon: 40 structures, loot, trial spawners, advancements and enchantments. No mod files included."
+description = """Adds the 40 structures, dungeons, airships, loot tables, trial spawners, advancements and 5 data-driven enchantments of [When Dungeons Arise](https://www.curseforge.com/minecraft/mc-mods/when-dungeons-arise) to newly generated worlds in [Horizon](https://github.com/horizon-rust/horizon).
+
+This is an unofficial loader, not a modified copy. It contains only a manifest, a licence notice and documentation. On first launch, Horizon asks for confirmation, downloads the original unmodified `DungeonsArise-26.1.2-2.1.71-release.jar` from CurseForge's CDN (`mediafilez.forgecdn.net`), verifies its SHA-512 hash, and mounts its `assets/` and `data/` layers directly.
+
+## Using it
+
+- Install it on both client (singleplayer) and server.
+- Structures generate in newly generated chunks. Because `/locate structure` tab-completion does not currently list structures loaded from `[[jar]]`, type the full ID, e.g. `/locate structure dungeons_arise:abandoned_temple` or `/locate structure dungeons_arise:heavenly_conqueror`.
+- All 40 structure IDs and 5 enchantment commands are listed in the repository README.
+
+## Known differences & upstream notes
+
+- **MC 26.1.2 → 26.4.1 schema compatibility:** Because the original jar targets MC `26.1.2` while Horizon implements MC `26.4.1` (and the original mod is All Rights Reserved), some unmodified `26.1.2` loot tables, processor lists and advancements depend on Horizon adding `26.1.2 → 26.4.1` `[[jar]]` data migration or on When Dungeons Arise releasing a `26.4.1` jar.
+- **512 MiB template cap:** `dungeons_arise:keep_kayra/keep_kayra_main_0` (~615 MiB) and `dungeons_arise:kisegi_sanctuary/kisegi_sanctuary_main_0` (~671 MiB) exceed Horizon's 512 MiB decoded template safety limit.
+- **No Java code runs** and no network access occurs beyond the launcher's verified download of the original jar.
+
+## Credit and license
+
+When Dungeons Arise is by Aureljz, DiamondTown & Zephyrusjz, under **All Rights Reserved**. They did not make or endorse this loader. Please support [the original on CurseForge](https://www.curseforge.com/minecraft/mc-mods/when-dungeons-arise).
+
+The loader's own files are licensed under **MIT**.
+"""
+authors = ["Aureljz, DiamondTown & Zephyrusjz (original When Dungeons Arise)", "FerPol2006 (Horizon loader)"]
+owners = ["FerPol2006"]
+owner_ids = [188408450]
+license = "MIT"
+source = "https://github.com/FerPol2006/When_Horizons_Arise"
+icon = "icons/when_horizons_arise.png"
+categories = ["worldgen", "adventure"]
+tags = ["horizon", "structures", "dungeons", "airships", "worldgen"]
+
+[[versions]]
+version = "2.1.71"
+published = "2027-01-01"
+game = "26.4"
+file = "when_horizons_arise-2.1.71.hmod"
+sha256 = "730ac60acbd67c6f87bc432cd46536f3a679b103bab40d0f98ee859ccbe2654c"
+changelog = "Initial pure-loader release referencing the unmodified When Dungeons Arise 2.1.71 jar via [[jar]]."
