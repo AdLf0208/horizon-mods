@@ -1,0 +1,38 @@
+id = "forgedlead"
+kind = "native-mod"
+name = "Forged Lead"
+summary = "Stretched leads pull mobs and boats back instead of snapping."
+description = """
+Keep your animals close without stretched leads snapping. Forged Lead pulls leashed mobs back toward their holder when the leash exceeds its normal distance. It also applies the pull to leashed boats.
+
+## Features
+
+- Prevents distance-based leash breaks for mobs and boats with a resolved holder.
+- Keeps normal leash removal and mob death behavior.
+- Retains the game's normal leash behavior within range.
+
+## Horizon version
+
+Native Horizon port of Forged Lead 1.0.3 for Horizon 26.4.1. The port uses the game's leash break event and boat tick hooks. It does not add chunk loading or cross-dimension tracking. Saved boat leashes with an unresolved holder retain the game's normal behavior.
+
+## Credits
+
+Original mod by [gvoze32](https://github.com/gvoze32/forgedlead/tree/v1.0.3), listed under the [MIT license on Modrinth](https://modrinth.com/mod/forged-lead). Horizon port maintained separately.
+
+Unlike the original, the mob pull runs at event dispatch and omits special camel and happy ghast AI callbacks."""
+authors = ["Robbie-Cook", "gvoze32 (upstream)"]
+owners = ["Robbie-Cook"]
+owner_ids = [13477291]
+license = "MIT"
+source = "https://github.com/Robbie-Cook/Forged-Lead-Horizon"
+icon = "icons/forgedlead.png"
+categories = ["game-mechanics"]
+tags = ["port"]
+
+[[versions]]
+version = "1.0.3-horizon.1"
+published = "2027-01-01"
+game = "26.4.1"
+file = "forgedlead.hmod"
+sha256 = "3682f393745bf196b79ee33d84d8016b55e31bfab903637077100b63e873eb6e"
+changelog = "First Horizon release. Distance-based pulling for leashed mobs and boats."
