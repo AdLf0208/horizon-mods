@@ -40,6 +40,14 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.78"
+published = "2027-01-02"
+game = "26.4.1"
+file = "actuallyadditions.hmod"
+sha256 = "3ea50618f2f913848f6638f372b6c23a327f804c21e51322054e021ea62c5e23"
+changelog = """**0.2.78 — the Leaf Generator.** The next machine of the jar's generation list ships: a horizontal-facing block entity with a 35,000 FE buffer (nothing in, 450 FE a call out), no slots, a 5-tick cooldown (five idle ticks, so one leaf every sixth tick), 300 FE a leaf and the documented 7x7x7 harvesting cube (the port fixes upstream's raw `pos.offset(-range..=range)` scan, which would be 15x15x15 at the default 7, to `pos +/- area/2` = ±3). While no neighbour signal powers it, every cycle tick it picks one leaf block in the cube (`#minecraft:leaves`), plays the block-break effect, sets it to air and adds 300 FE when the buffer has room for a whole leaf (the cycle tick still resets the counter when the room gate fails); it shares a sixth of its buffer to all six neighbours every tick (capped by the 450 FE extract a call), and a broken one keeps its FE on its item (`minecraft:block_entity_data`, upstream's `dropKeepEnergy`). In game: rig A (six oak leaves, no sink) read `1800/35000 FE` (6 x 300) with `leaves 0` and all six cells air; rig B (a redstone block beside it) froze at `0/35000 FE`, `leaves 3`, `cooldown 0/5` and resumed at `900/35000 FE` once removed; rig C (six leaves + a Crusher above) left the generator at `0/35000 FE` and the Crusher holding the whole `1800/60000 FE`; rig D (five leaves only at offsets ±4, inside the buggy ±7 scan) and rig E (a stone-only box) made 0 FE with every block standing; rig F (a 195-leaf cube) stopped at `34800/35000 FE` with 79 leaves left because 300 FE no longer fits under the cap (unchanged 40 ticks later); rig G mined a 600 FE generator in survival and it came back with `600 FE` when placed again while a fresh one read 0. Its own craft (`CIC/ELE/CAC`: four Enori Crystals, one Iron Casing, two Empowered Restonia Crystal Blocks, one oak leaf and one Advanced Coil) crafts in a vanilla table. Hosted green run 53229320947 (GitHub ubuntu-24.04, focused SELFTEST=leaf-generator): 310 tests, fmt/clippy EXIT:0, package built twice byte-identical 853,397 B sha256 `3ea50618f2f913848f6638f372b6c23a327f804c21e51322054e021ea62c5e23`, CHECK/FITS EXIT:0 (0632bb9 made for, game 26.4.1), default e2e 77 phases PASS EXIT:0, inverted SELFTEST=leaf-generator EXIT:1, SHOT_GATE=PASS with 29 frames read-open against the parsed assertions, sha256 hashes and verdict recorded in `shots-53229320947/VISUAL-VERDICT.txt`, PNGs deleted; official texture_review: No matching Minecraft textures found."""
+
+[[versions]]
 version = "0.2.77"
 published = "2027-01-01"
 game = "26.4.1"
