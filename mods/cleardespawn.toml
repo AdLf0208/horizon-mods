@@ -1,0 +1,35 @@
+id = "cleardespawn"
+kind = "native-mod"
+name = "cleardespawn"
+summary = "A Horizon port of ClearDespawn."
+description = """cleardespawn (Horizon Rust port): item entities blink out as they near their despawn time.
+
+Exact 1:1 Rust translation of ClearDespawn (upstream Java, MIT) by StrikerRockers-Mods,
+carrying the upstream license and credit. Inside the last flashStartTime seconds of an
+item entity's lifetime the extended item entity renderer drops the item's draw on the
+flash schedule, and when urgentFlash is on the blink period shrinks with the remaining
+time so the flashing accelerates toward despawn. Port by sparticle.
+Upstream: https://github.com/StrikerRockers-Mods/ClearDespawn (MIT).
+
+Multiplayer: Some servers may disallow this visual aid or flag it with anticheat. Check server rules before using it.
+
+Source-only .hmod built on the SDK (Horizon 66610a21, mixins 4b21053b, mod api 0.2).
+
+Licence: MIT. Source: https://github.com/Sparticle62ops/horizon-cleardespawn
+"""
+authors = ["StrikerRocker", "Guntram Blohm", "sparticle"]
+owners = ["Sparticle62ops"]
+owner_ids = [209812745]
+license = "MIT"
+source = "https://github.com/Sparticle62ops/horizon-cleardespawn"
+icon = "icons/cleardespawn.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-11-21"
+game = "26.4.1"
+file = "cleardespawn.hmod"
+sha256 = "06ae48cfe25588d467ca087b230e401bb5f8a8ddeb8ffbb44b2927fc05284fcf"
+changelog = "Rebuilt as the exact 1:1 port on the current SDK: full module tree (constants, config, config_helper, services, render_item_entity_extended, clear_despawn, mod_menu, seams), the original's three config entries as settings with upstream's lang keys, the despawn-flash renderer entry wired on client setup, MIT notices carried in the repo and package."
