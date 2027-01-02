@@ -1,0 +1,89 @@
+id = "touchups"
+kind = "native-mod"
+name = "Touch Ups"
+summary = "Small vanilla tweaks, each on its own switch: craftable gunpowder and portal frames, bottled milk, double doors, stack refill and more."
+description = """
+Touch Ups adds small changes to vanilla Minecraft: new recipes, farming help, Silk Touch for more blocks and a few pieces of information on the screen. Every change has its own switch, and a change that is switched off leaves that part of the game as it is in vanilla.
+
+This is the Horizon edition, written in Rust. It is a native mod for both the client and the server.
+
+## Recipes
+
+- A Grindstone makes powder from Bones, Charcoal, Sulfur and Magma Blocks, and the powder crafts Gunpowder.
+- The Ender Dragon drops two Dragon Eyes on every kill, which craft End Portal Frames. A finished ring of twelve turns to face the middle.
+- Rotten Flesh cooks into Leather on a campfire. An Ink Sac and Glowstone Dust craft a Glow Ink Sac.
+- The Blast Furnace takes 39 more recipes. Metal and diamond gear melts back into its material there, by the durability that is left. Leather gear gives its leather back in a crafting grid.
+
+## Items
+
+- Using the last item in your hand moves the same item in from your inventory.
+- Bottled Milk clears all effects, and Bottled Air gives back some air under water.
+- The Aquatic Torch works under water as well as on land.
+- A Totem of Undying works from anywhere in the inventory.
+- Saddles have durability, and animals need time to make more milk.
+
+## Farming, world and mobs
+
+- Rain makes crops grow about twice as fast. Bone Meal works on Sugar Cane, Cactus, Nether Wart and dirt, and sneaking keeps applying it until the plant is grown.
+- Jungle leaves drop saplings as often as other leaves do, and the head of the Torchflower glows.
+- Doors, trapdoors and fence gates open together with the matching one beside them.
+- A campfire slowly heals players and passive mobs near it, and a soul campfire gives Fire Resistance.
+- An empty hand changes a painting to the next one of its size. Sneak and right click a boat or minecart to make the mobs in it get off.
+- Mobs killed by a player have a 1% chance to drop their spawn egg.
+
+## Silk Touch
+
+- Budding Amethyst and the budding crystals of Mythic Upgrades and Clutter with a golden pickaxe, Spawners with diamond or netherite, Trial Spawners and End Portal Frames with netherite. The frames of a stronghold stay unbreakable unless you allow it in the settings.
+
+## Information
+
+- A clock and a compass line with your coordinates on the screen, `/portalcoords` for lining up Nether portals, the time left above a resting trial spawner, and subtitles that turn on in the Deep Dark.
+
+## Settings
+
+The switches are in **Options > Mods > Touch Ups > Config**. In multiplayer, the values of the server count. Recipe and drop changes apply after `/reload` or rejoining the world. Saddle durability and the Torchflower apply after a restart.
+
+## Multiplayer
+
+The server and every player need Touch Ups, in the same version: Horizon does not let you join a server that does not have it. Even then, some servers may not allow all of these changes, or their anticheat may flag them, so check the server's rules first.
+
+## If you remove it
+
+Placed Aquatic Torches are removed from a world that is opened without the mod, and its items are not shown. When the mod was added again, the items in a chest and in the inventory were back.
+
+## Differences from the Java edition
+
+It has no larger stacks. The Torchflower glows but does not light up what is around it. The world list does not show the time played, and Jade does not show how much milk an animal has left.
+
+## What was tested
+
+On Windows, in single player, on Minecraft 26.4.1, without other mods: every change above was tried in a running game, some of them with a few examples and not with every item or block. Multiplayer servers, Linux and macOS have not been tested."""
+authors = ["ChillPavz"]
+owners = ["ChillPavz"]
+owner_ids = [33653985]
+license = "All Rights Reserved"
+source = "https://github.com/ChillPavz/TouchUps/tree/horizon"
+icon = "icons/touchups.png"
+categories = [
+    "game-mechanics",
+    "utility",
+    "adventure",
+]
+tags = [
+    "vanilla-tweaks",
+    "recipes",
+    "quality-of-life",
+    "silk-touch",
+]
+
+[[versions]]
+version = "0.1.0"
+published = "2027-01-02"
+game = "26.4.1"
+file = "touchups-0.1.0.hmod"
+sha256 = "3bd5ea5272c026f102d5d2c51aa705a756fb72277ae8d147a455e994e0050e7a"
+changelog = """
+The first release for Horizon.
+
+- 36 small tweaks to recipes, items, farming, Silk Touch, mobs and the screen.
+- A switch for each one, and settings for milk, spawn eggs and the corners of the HUD."""
