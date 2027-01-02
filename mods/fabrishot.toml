@@ -1,0 +1,52 @@
+id = "fabrishot"
+kind = "native-mod"
+name = "fabrishot"
+summary = "High-resolution, delay-timed screenshots with custom file names and formats, 1:1 from Fabrishot."
+description = """Exact 1:1 Rust translation of [Fabrishot](https://github.com/ramidzkh/fabrishot)
+(upstream Java, MIT (c) 2021 Ramid Khan). Carries the upstream license and credit.
+
+Ported for the Horizon client by sparticle.
+
+High-resolution, delay-timed screenshots with custom file names and formats:
+the F9 screenshot key runs the original's CaptureTask state machine (HUD
+hide, the frame-count delay, the resolution swap/restore), the file naming
+carries the original's `%time%`/`%world%` substitution and the suffix loop
+verbatim (including the `_3` second candidate), and the writer encodes and
+saves real frames in the original's four formats (PNG, JPG at quality 90,
+TGA, BMP). With `override_screenshot_key` on, the vanilla F2 screenshot
+feeds the mod's naming, message and format instead of vanilla's own save.
+
+Live on the mod API: the seven config entries as settings (upstream labels,
+same defaults, `custom_file_name` file-held), the CaptureTask state machine
+driven from the F9 key and the render frame post hook, and the F2 override.
+
+Pending host wires (tracked in seams.rs): no framebuffer resize/read at the
+modded resolution (the 4K upscale waits for a surface), no world-name read
+(`%world%` rides the original's own `no_world` branch), no wall-clock read
+(the timestamp is UTC), the chat line's underline and click-to-open and the
+narrator line.
+
+Check server rules before using this mod in multiplayer. Some servers may disallow its features
+or flag them through anticheat.
+
+Built for Horizon 26.4.1 (SDK 66610a21).
+
+Licence: MIT (LICENSE carries the upstream text). Source:
+https://github.com/Sparticle62ops/horizon-fabrishot
+"""
+authors = ["ramidzkh", "sparticle"]
+owners = ["Sparticle62ops"]
+owner_ids = [209812745]
+license = "MIT"
+source = "https://github.com/Sparticle62ops/horizon-fabrishot"
+icon = "icons/fabrishot.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+[[versions]]
+version = "1.0.2"
+published = "2026-11-21"
+game = "26.4.1"
+file = "fabrishot.hmod"
+sha256 = "b1c5f664e15243640c3998e416120b04ed857b1a0dffd63037792ec5867bf6b1"
+changelog = "Full 1:1 rebuild on the current SDK: the CaptureTask state machine driven from the F9 key and the render frame post hook, the F2 override path (override_screenshot_key), the seven config entries as settings with upstream labels and defaults, and the writer encoding real frames in the original's four formats."
