@@ -31,7 +31,7 @@ The [README](https://github.com/igoriv91/doggy-talents-horizon#differences-from-
 
 For Minecraft 26.4.1, made with AI help (Claude). It was played in single player and on a dedicated server with one player, not yet with several. The server and every player need the same version. Back up worlds you care about, and report problems on [GitHub](https://github.com/igoriv91/doggy-talents-horizon/issues), not to the original's authors.
 '''
-authors = ["ProPercivalalb, NovaViper, RaustBlackDragon (original mod)", "Igor (port)"]
+authors = ["ProPercivalalb, NovaViper, RaustBlackDragon (original mod)", "igoriv91 (port)"]
 owners = ["igoriv91"]
 owner_ids = [82478789]
 license = "LGPL-3.0-only"
@@ -40,6 +40,14 @@ icon = "icons/doggytalents.png"
 categories = ["mobs", "game-mechanics"]
 tags = ["dogs", "wolf", "pets", "port"]
 screenshots = ["screenshots/doggytalents/1.jpg", "screenshots/doggytalents/2.jpg", "screenshots/doggytalents/3.jpg"]
+
+[[versions]]
+version = "0.1.1"
+published = "2027-01-02"
+game = "26.4.1"
+file = "doggytalents-0.1.1.hmod"
+sha256 = "22452e61177ece6231397405e875e7104731a3a46c284ea0132e2e430f6d052d"
+changelog = "Dog beds, food bowls and dog baths drop themselves when broken: before, they gave nothing."
 
 [[versions]]
 version = "0.1.0"
