@@ -9,13 +9,13 @@ ME Terminals provide searchable item storage, manual crafting and automatic craf
 
 Mount ME terminals on glass, covered or smart ME cables. Standalone terminals need a compatible cable behind the screen. Placing a terminal directly against an ME Drive no longer connects it.
 
-The in-game guide covers machines, storage and automation. The Spatial IO Port and pylons can store and restore a region using a spatial cell. Preview 14 allows up to 8,192 positions with at most 4,096 distinct pairs. Occupied destinations are refused. Back up your worlds before upgrading.
+The in-game guide covers machines, storage and automation. In the Overworld, spatial cells can exchange a region with up to 32,768 positions and 4,096 differing pairs, subject to the server budget. Supported entities and scheduled ticks travel with it. Keep players away, close containers and back up your world before upgrading. Other dimensions retain the previous 8,192-position limit and require empty regions free of entities.
 
-The Spatial Anchor has a live map and spatial transfers keep a recovery journal. Quantum bridges support transfers within a dimension and read-only remote stock across dimensions. Pattern Providers have separate blocking and crafting locks. Crafting CPUs preserve their status display and use separate pause and resume commands.
+The Spatial Anchor has a live map and spatial transfers keep a recovery journal. For a powered cross-dimensional quantum bridge, Shift-click a remote-only item to import it or Shift-right-click local stock to send it. Both ends need compatible item cells in ME Drives or ME Chests. Crafting consumes local stock.
 
-[Add-on API 0.6](https://github.com/gtlux34/ae2-horizon/blob/22c9027d59ba5016c8fce2540cd9bfa2c1dda4b5/docs/API_06.md) supports custom resources, storage cells and transactional transfers. Horizon's ITEM_STORAGE can read counts for known keys on standard item cells. Direct writes are disabled. Wasm consumers must avoid page() on this SDK. Buses check sided extraction. Processing patterns with custom resources stay inactive until exact delivery is supported. Chemical cells and ME Requester Lite are separate add-ons. Rebuild linked WebAssembly add-ons against the exact installed AE2 module.
+[Add-on API 0.7](https://github.com/gtlux34/ae2-horizon/blob/c3118f0f6a397dcabbd63b04fe33a9b5d64e9036/docs/API_07.md) adds network queries and crafting requests through a full ME Interface. Standard item cells expose paged read-only contents to independent Wasm consumers. Processing patterns with custom resources stay inactive until exact delivery is supported. Chemical cells and ME Requester Lite are separate add-ons. Rebuild linked WebAssembly add-ons against the exact installed AE2 module.
 
-Tested on Horizon Nightly `nightly-2026-12-29-fbf1ec3`. Built with the SDK from `nightly-2026-12-27-050b304` for Minecraft 26.4.1. Update the client and server together. For Minecraft 26.3 use 0.8.7-preview.6.1.
+Built and tested with Horizon Nightly `nightly-2027-01-01-0632bb9` for Minecraft 26.4.1. Update client and server together. For Minecraft 26.3 use 0.8.7-preview.6.1.
 
 ### Credits and licenses
 Original Applied Energistics 2 by TeamAppliedEnergistics, AlgorithmX2 and the [AE2 contributors](https://github.com/AppliedEnergistics/Applied-Energistics-2/graphs/contributors). The Rust implementation builds on [Joeypc6's AE2-Sunrise](https://github.com/Joeypc6/AE2-Sunrise/tree/a5c364f). The code is distributed under LGPL 3.0 or later.
@@ -27,9 +27,17 @@ owners = ["gtlux34"]
 owner_ids = [123337524]
 icon = "icons/ae2_horizon.png"
 license = "LGPL-3.0-or-later AND CC-BY-NC-SA-3.0"
-source = "https://github.com/gtlux34/ae2-horizon/tree/22c9027d59ba5016c8fce2540cd9bfa2c1dda4b5"
+source = "https://github.com/gtlux34/ae2-horizon/tree/c3118f0f6a397dcabbd63b04fe33a9b5d64e9036"
 categories = ["storage", "technology"]
 tags = ["ae2", "me-storage", "inscriber", "certus-quartz", "meteorites"]
+
+[[versions]]
+version = "0.8.7-preview.15"
+published = "2027-01-02"
+game = "26.4.1"
+file = "ae2_horizon-0.8.7-preview.15.hmod"
+sha256 = "ef1f0c27a948d3ff20170c7911807c944a6a41be59862412aa100de71c2ef7ad"
+changelog = "Fixes a load failure in Preview 14 on newer Horizon builds. Updates the Wasm linker, reduces terminal work, fixes explosion conditions on drops and adds cross-dimensional item transfers, spatial region exchange and add-on API 0.7. Rebuild linked add-ons."
 
 [[versions]]
 version = "0.8.7-preview.14"
